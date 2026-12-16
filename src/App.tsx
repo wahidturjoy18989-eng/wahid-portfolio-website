@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import {AboutSection} from './components/sections/AboutSection';
 import {ContactSection} from './components/sections/ContactSection';
@@ -43,6 +43,17 @@ export default function App() {
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderMounted(false);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     const bar = progressBarRef.current;
@@ -136,51 +147,76 @@ export default function App() {
               onClick={() => setMenuOpen((prev) => !prev)}
               className="md:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[4px_4px_0_var(--border)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:translate-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 cursor-pointer"
             >
-              {menuOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              )}
+              <span
+                aria-hidden="true"
+                className="relative inline-flex items-center justify-center w-5 h-5"
+              >
+                <Menu
+                  className={`arcade-menu-icon absolute inset-0 w-5 h-5 ${
+                    menuOpen
+                      ? 'opacity-0 scale-75 rotate-90'
+                      : 'opacity-100 scale-100 rotate-0'
+                  }`}
+                />
+                <X
+                  className={`arcade-menu-icon absolute inset-0 w-5 h-5 ${
+                    menuOpen
+                      ? 'opacity-100 scale-100 rotate-0'
+                      : 'opacity-0 scale-75 -rotate-90'
+                  }`}
+                />
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer Navigation */}
-        {menuOpen ? (
-          <nav
-            id="mobile-nav-drawer"
-            aria-label="Mobile navigation"
-            className="md:hidden border-t-2 border-[var(--border)] bg-[var(--surface)] px-4 py-4 space-y-2"
-          >
-            <div className="grid grid-cols-2 gap-2">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="arcade-nav-link min-h-[44px] px-3 flex items-center border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)]"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-            <div className="pt-2">
-              <Button3D
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-                aria-label="Get in touch with Wahid on WhatsApp"
-                className="w-full"
-                onClick={() => setMenuOpen(false)}
+        {/* Mobile Drawer Navigation (always mounted for smooth open/close transitions) */}
+        <div
+          className="md:hidden arcade-mobile-drawer-wrap"
+          data-open={menuOpen ? 'true' : 'false'}
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
+        >
+          <div className="arcade-mobile-drawer-inner">
+            <nav
+              id="mobile-nav-drawer"
+              aria-label="Mobile navigation"
+              className="arcade-mobile-drawer-panel border-t-2 border-[var(--border)] bg-[var(--surface)] px-4 py-4 space-y-2"
+            >
+              <div className="grid grid-cols-2 gap-2">
+                {NAV_ITEMS.map((item, index) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    style={{'--item-index': index} as CSSProperties}
+                    className="arcade-mobile-drawer-item arcade-nav-link min-h-[44px] px-3 flex items-center border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+              <div
+                style={{'--item-index': NAV_ITEMS.length} as CSSProperties}
+                className="arcade-mobile-drawer-item pt-2"
               >
-                <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
-                <span>Get in touch</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </Button3D>
-            </div>
-          </nav>
-        ) : null}
+                <Button3D
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="primary"
+                  aria-label="Get in touch with Wahid on WhatsApp"
+                  className="w-full"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                  <span>Get in touch</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Button3D>
+              </div>
+            </nav>
+          </div>
+        </div>
 
         {/* Thin Neon Lime Scroll Progress Indicator */}
         <div aria-hidden="true" className="h-[3px] w-full bg-[var(--border)]">
