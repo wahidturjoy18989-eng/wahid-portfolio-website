@@ -1,0 +1,807 @@
+/* ==========================================================================
+   Wahid — WebCraft Africa · Retro Arcade Design System
+   Near-black (#0A0A0C), Carbon Surface (#111114), White (#FFFFFF),
+   Muted Grey (#C9C9CE), Dark Divider (#2A2A2E), Neon Lime (#E6FF00)
+   ========================================================================== */
+
+:root {
+  /* Core Retro Arcade Tokens */
+  --bg: #0A0A0C;
+  --surface: #111114;
+  --border: #2A2A2E;
+  --border-strong: #FFFFFF;
+  --text: #FFFFFF;
+  --text-muted: #C9C9CE;
+  --accent: #E6FF00;
+  --ink-on-accent: #0A0A0C;
+  --inverted-bg: #FFFFFF;
+  --inverted-text: #0A0A0C;
+  --light-text: #0A0A0C;
+  --light-text-muted: #2A2A2E;
+
+  /* Hard Offset Shadows (0 blur) */
+  --shadow-offset: 6px 6px 0;
+  --shadow-offset-hover: 9px 9px 0;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spatial System */
+  --container-max: 1100px;
+  --radius-sharp: 0px;
+  --radius-card: 2px;
+
+  /* Motion */
+  --transition-arcade: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-duration: 600ms;
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Faint 48px square grid pattern (1px lines, 4% white opacity) */
+.arcade-grid-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ==========================================================================
+   Typography Helpers
+   ========================================================================== */
+
+.arcade-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+@media (min-width: 1024px) {
+  .arcade-hero-title {
+    font-size: clamp(2.85rem, 5.2vw, 4.5rem);
+  }
+}
+
+.arcade-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.arcade-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arcade-mono-caption {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Retro Arcade Hard-Offset Buttons (0px radius, translate(-3px,-3px) hover)
+   ========================================================================== */
+
+.arcade-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--transition-arcade),
+    box-shadow var(--transition-arcade),
+    background-color var(--transition-arcade),
+    color var(--transition-arcade),
+    border-color var(--transition-arcade);
+}
+
+.arcade-btn--sm {
+  min-height: 44px;
+  padding: 0.5625rem 1rem;
+  font-size: 0.875rem;
+}
+
+.arcade-btn--primary {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-offset) var(--border-strong);
+}
+
+.arcade-btn--secondary,
+.arcade-btn--dark,
+.arcade-btn--ghost {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-offset) var(--border);
+}
+
+.arcade-btn--icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+@media (hover: hover) {
+  .arcade-btn--primary:not(:disabled):hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-offset-hover) var(--border-strong);
+  }
+
+  .arcade-btn--secondary:not(:disabled):hover,
+  .arcade-btn--dark:not(:disabled):hover,
+  .arcade-btn--ghost:not(:disabled):hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-offset-hover) var(--border);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .arcade-btn--icon:not(:disabled):hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--accent);
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--ink-on-accent);
+  }
+
+  .arcade-btn:not(:disabled):hover .lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+
+  .arcade-btn:not(:disabled):hover .lucide-arrow-down {
+    transform: translateY(2px);
+  }
+}
+
+.arcade-btn:not(:disabled):active,
+.arcade-btn--icon:not(:disabled):active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.arcade-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.arcade-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.arcade-btn .lucide {
+  transition: transform var(--transition-arcade);
+}
+
+/* ==========================================================================
+   Retro Arcade Cards (2px border, 0-2px radius, hard offset shadow)
+   ========================================================================== */
+
+.arcade-card {
+  background-color: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-offset) var(--border);
+  transition:
+    transform var(--transition-arcade),
+    box-shadow var(--transition-arcade),
+    border-color var(--transition-arcade);
+}
+
+.arcade-card--accent-shadow {
+  box-shadow: var(--shadow-offset) var(--accent);
+}
+
+@media (hover: hover) {
+  .arcade-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-offset-hover) var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.arcade-card:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* Static panel (e.g. Contact container / Quote panel) */
+.arcade-panel {
+  background-color: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-offset) var(--border);
+}
+
+/* Inverted Image Frame (white card, black bottom bar, lime offset shadow) */
+.arcade-frame {
+  position: relative;
+  background-color: var(--inverted-bg);
+  color: var(--inverted-text);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sharp);
+  box-shadow: 8px 8px 0 var(--accent);
+  transition:
+    transform var(--transition-arcade),
+    box-shadow var(--transition-arcade);
+}
+
+@media (hover: hover) {
+  .arcade-frame--interactive:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 var(--accent);
+  }
+}
+
+.arcade-frame--interactive:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* Top corner bracket marks inside inverted frames */
+.arcade-corner-tl {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  border-top: 3px solid var(--ink-on-accent);
+  border-left: 3px solid var(--ink-on-accent);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.arcade-corner-tr {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  border-top: 3px solid var(--ink-on-accent);
+  border-right: 3px solid var(--ink-on-accent);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ==========================================================================
+   Navigation Links & Blinking Arcade Pixel Indicator
+   ========================================================================== */
+
+.arcade-nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition-arcade);
+}
+
+.arcade-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-arcade);
+}
+
+@media (hover: hover) {
+  .arcade-nav-link:hover {
+    color: var(--accent);
+  }
+
+  .arcade-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.arcade-nav-link:focus-visible {
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.arcade-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Blinking neon lime pixel dot next to Wahid */
+@keyframes arcade-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.arcade-pixel-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  box-shadow: 2px 2px 0 var(--border-strong);
+  animation: arcade-blink 1.1s steps(1, end) infinite;
+}
+
+/* Circular brand avatar hover: subtle lift, 6deg tilt, tiny hard lime shadow */
+.arcade-brand-avatar {
+  transition:
+    transform var(--transition-arcade),
+    box-shadow var(--transition-arcade);
+}
+
+@media (hover: hover) {
+  .group:hover .arcade-brand-avatar {
+    transform: translate3d(0, -2px, 0) rotate(6deg);
+    box-shadow: 2px 2px 0 var(--accent);
+  }
+}
+
+/* ==========================================================================
+   Full-Width Neon Lime Marquee Divider Strip
+   ========================================================================== */
+
+@keyframes arcade-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.arcade-marquee-band {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-top: 3px solid var(--ink-on-accent);
+  border-bottom: 3px solid var(--ink-on-accent);
+  padding: 0.55rem 0;
+  user-select: none;
+}
+
+.arcade-marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: arcade-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   IntersectionObserver Scroll Reveal (24px -> 0, 600ms ease-out)
+   ========================================================================== */
+
+.arcade-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity var(--reveal-duration) ease-out,
+    transform var(--reveal-duration) ease-out;
+  will-change: opacity, transform;
+}
+
+.arcade-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   White Alternating Section Theme (.arcade-section-light)
+   Background #FFFFFF, black/dark-grey text, 2px black borders, hard shadows
+   ========================================================================== */
+
+.arcade-section-light {
+  background-color: var(--inverted-bg);
+  color: var(--light-text-muted);
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 12, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 12, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.arcade-section-light .arcade-section-title {
+  color: var(--light-text);
+}
+
+/* Never lime text directly on white: black badge with lime text */
+.arcade-section-light .arcade-eyebrow {
+  display: inline-block;
+  background-color: var(--bg);
+  color: var(--accent);
+  padding: 0.25rem 0.625rem;
+}
+
+.arcade-section-light .arcade-mono-caption {
+  color: var(--light-text-muted);
+}
+
+.arcade-section-light .arcade-card,
+.arcade-section-light .arcade-panel {
+  background-color: var(--inverted-bg);
+  color: var(--light-text-muted);
+  border: 2px solid var(--bg);
+  box-shadow: var(--shadow-offset) var(--bg);
+}
+
+.arcade-section-light .arcade-btn--primary {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border: 2px solid var(--bg);
+  box-shadow: var(--shadow-offset) var(--bg);
+}
+
+.arcade-section-light .arcade-btn--secondary {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--bg);
+  box-shadow: var(--shadow-offset) var(--border);
+}
+
+@media (hover: hover) {
+  .arcade-section-light .arcade-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-offset-hover) var(--bg);
+    border-color: var(--bg);
+  }
+
+  .arcade-section-light .arcade-btn--primary:not(:disabled):hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-offset-hover) var(--bg);
+  }
+
+  .arcade-section-light .arcade-btn--secondary:not(:disabled):hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-offset-hover) var(--bg);
+    background-color: var(--accent);
+    color: var(--ink-on-accent);
+    border-color: var(--bg);
+  }
+}
+
+.arcade-section-light .arcade-card:active,
+.arcade-section-light .arcade-btn:not(:disabled):active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Split-Shutter Intro Preloader (Transform & Opacity Only, 60fps)
+   ========================================================================== */
+
+@keyframes arcade-preloader-dot-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale3d(0, 0, 1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale3d(1.18, 1.18, 1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes arcade-preloader-dot-morph {
+  0% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale3d(2.6, 0.28, 1);
+  }
+}
+
+@keyframes arcade-preloader-ring {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale3d(0.5, 0.5, 1);
+  }
+  38% {
+    opacity: 0.65;
+    transform: translate3d(-50%, -50%, 0) scale3d(1.2, 1.2, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale3d(2.4, 2.4, 1);
+  }
+}
+
+@keyframes arcade-preloader-line-grow {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) scale3d(0.01, 1, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes arcade-preloader-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes arcade-preloader-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes arcade-preloader-shutter-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes arcade-preloader-shutter-down {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.arcade-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  user-select: none;
+}
+
+.arcade-preloader-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(50% + 1px);
+  background-color: var(--pl-bg, #0A0A0C);
+  will-change: transform;
+}
+
+.arcade-preloader-shutter--top {
+  top: 0;
+  animation: arcade-preloader-shutter-up var(--pl-shutter-ms, 850ms)
+    cubic-bezier(0.76, 0, 0.24, 1) var(--pl-shutter-delay, 1400ms) forwards;
+}
+
+.arcade-preloader-shutter--bottom {
+  bottom: 0;
+  animation: arcade-preloader-shutter-down var(--pl-shutter-ms, 850ms)
+    cubic-bezier(0.76, 0, 0.24, 1) var(--pl-shutter-delay, 1400ms) forwards;
+}
+
+.arcade-preloader-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--pl-accent, #E6FF00);
+  opacity: 0;
+  will-change: opacity;
+  animation:
+    arcade-preloader-fade-in 60ms linear var(--pl-shutter-delay, 1400ms) forwards,
+    arcade-preloader-fade-out var(--pl-line-fade-ms, 460ms) ease-out
+      var(--pl-shutter-delay, 1400ms) forwards;
+}
+
+.arcade-preloader-seam--top {
+  bottom: 0;
+}
+
+.arcade-preloader-seam--bottom {
+  top: 0;
+}
+
+.arcade-preloader-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: var(--pl-accent, #E6FF00);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation:
+    arcade-preloader-dot-pop var(--pl-dot-ms, 500ms)
+      cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards,
+    arcade-preloader-dot-morph 90ms ease-out var(--pl-line-delay, 500ms) forwards;
+}
+
+.arcade-preloader-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 2px solid var(--pl-accent, #E6FF00);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: arcade-preloader-ring var(--pl-dot-ms, 500ms) ease-out 80ms forwards;
+}
+
+.arcade-preloader-line-wrap {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  transform: translate3d(0, -50%, 0);
+  will-change: opacity;
+  animation: arcade-preloader-fade-out var(--pl-line-fade-ms, 460ms) ease-out
+    var(--pl-shutter-delay, 1400ms) forwards;
+}
+
+.arcade-preloader-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--pl-accent, #E6FF00);
+  transform-origin: center center;
+  transform: translate3d(0, -50%, 0) scale3d(0.01, 1, 1);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: arcade-preloader-line-grow var(--pl-line-ms, 700ms)
+    cubic-bezier(0.76, 0, 0.24, 1) var(--pl-line-delay, 500ms) forwards;
+}
+
+.arcade-preloader-glow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--pl-accent, #E6FF00);
+  box-shadow:
+    0 0 22px var(--pl-accent, #E6FF00),
+    0 0 8px var(--pl-accent, #E6FF00);
+  transform: translate3d(0, -50%, 0);
+  opacity: 0;
+  will-change: opacity;
+  animation: arcade-preloader-fade-in var(--pl-hold-ms, 200ms) ease-out
+    var(--pl-hold-delay, 1200ms) forwards;
+}
+
+.arcade-preloader-meta {
+  position: absolute;
+  top: calc(50% + 20px);
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pl-accent, #E6FF00);
+  white-space: nowrap;
+  opacity: 0;
+  will-change: opacity;
+  animation:
+    arcade-preloader-fade-in 220ms ease-out 180ms forwards,
+    arcade-preloader-fade-out var(--pl-counter-fade-ms, 160ms) ease-out
+      var(--pl-counter-fade-delay, 1240ms) forwards;
+}
+
+/* ==========================================================================
+   Reduced Motion Compliance
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-btn,
+  .arcade-btn .lucide,
+  .arcade-card,
+  .arcade-frame,
+  .arcade-nav-link::after,
+  .arcade-brand-avatar {
+    transition: none;
+  }
+
+  .arcade-btn:not(:disabled):hover,
+  .arcade-btn--icon:not(:disabled):hover,
+  .arcade-card:hover,
+  .arcade-section-light .arcade-card:hover,
+  .arcade-section-light .arcade-btn--primary:not(:disabled):hover,
+  .arcade-section-light .arcade-btn--secondary:not(:disabled):hover,
+  .arcade-frame--interactive:hover,
+  .group:hover .arcade-brand-avatar,
+  .arcade-btn:not(:disabled):hover .lucide-arrow-up-right,
+  .arcade-btn:not(:disabled):hover .lucide-arrow-down {
+    transform: none;
+  }
+
+  .arcade-pixel-dot,
+  .arcade-marquee-track,
+  .arcade-preloader-dot,
+  .arcade-preloader-ring,
+  .arcade-preloader-line-wrap,
+  .arcade-preloader-line,
+  .arcade-preloader-glow,
+  .arcade-preloader-meta,
+  .arcade-preloader-shutter,
+  .arcade-preloader-seam {
+    animation: none;
+    will-change: auto;
+  }
+
+  .arcade-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
