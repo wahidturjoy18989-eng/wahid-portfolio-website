@@ -3,7 +3,6 @@ import {
   buildPreloaderPhases,
   evaluateCubicBezier,
   formatPreloaderPercent,
-  markPreloaderSessionPlayed,
 } from '../../utils/preloader';
 
 /**
@@ -11,13 +10,11 @@ import {
  * - totalDurationMs: Total sequence duration in ms (recommended 2200-2600ms)
  * - accentColor: Neon lime dot, line, glow, and counter color
  * - overlayColor: Split-shutter overlay background color
- * - sessionStorageKey: Key stored in sessionStorage so intro plays once per session
  */
 export const PRELOADER_CONFIG = {
   totalDurationMs: 2250,
   accentColor: '#E6FF00',
   overlayColor: '#0A0A0C',
-  sessionStorageKey: 'wahid_preloader_played_v1',
 } as const;
 
 interface PreloaderProps {
@@ -41,9 +38,8 @@ export function Preloader({onRevealStart, onComplete}: PreloaderProps) {
     };
   }, []);
 
-  // Mark session flag, drive synced 00 -> 100 monospace counter, and trigger hero + unmount
+  // Drive synced 00 -> 100 monospace counter, shutter opening, hero reveal, and unmount
   useEffect(() => {
-    markPreloaderSessionPlayed(PRELOADER_CONFIG.sessionStorageKey);
 
     let rafId = 0;
     const startTime = performance.now();

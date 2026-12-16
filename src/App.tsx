@@ -15,13 +15,10 @@ import {ServicesSection} from './components/sections/ServicesSection';
 import {SkillsSection} from './components/sections/SkillsSection';
 import {BrandLogo} from './components/ui/BrandLogo';
 import {Button3D} from './components/ui/Button3D';
-import {PRELOADER_CONFIG, Preloader} from './components/ui/Preloader';
+import {Preloader} from './components/ui/Preloader';
 import {WhatsAppBrandIcon} from './components/ui/SocialIconDock';
 import {WHATSAPP_URL} from './data/portfolio';
-import {
-  hasPlayedPreloaderSession,
-  prefersReducedMotion,
-} from './utils/preloader';
+import {prefersReducedMotion} from './utils/preloader';
 
 const NAV_ITEMS = [
   {label: 'About', href: '#about'},
@@ -34,11 +31,7 @@ const NAV_ITEMS = [
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [shouldPreload] = useState(
-    () =>
-      !hasPlayedPreloaderSession(PRELOADER_CONFIG.sessionStorageKey) &&
-      !prefersReducedMotion(),
-  );
+  const [shouldPreload] = useState(() => !prefersReducedMotion());
   const [preloaderMounted, setPreloaderMounted] = useState(shouldPreload);
   const [heroReady, setHeroReady] = useState(!shouldPreload);
   const progressBarRef = useRef<HTMLDivElement | null>(null);

@@ -4,8 +4,7 @@ import {
   buildPreloaderPhases,
   evaluateCubicBezier,
   formatPreloaderPercent,
-  hasPlayedPreloaderSession,
-  markPreloaderSessionPlayed,
+  prefersReducedMotion,
 } from './preloader';
 
 test('buildPreloaderPhases returns reference timeline at 2250ms', () => {
@@ -48,7 +47,6 @@ test('formatPreloaderPercent zero-pads values below 10 and caps at 100', () => {
   assert.equal(formatPreloaderPercent(1.5), '100');
 });
 
-test('sessionStorage helpers never throw when storage is missing or throws', () => {
-  assert.equal(hasPlayedPreloaderSession('test_key'), true);
-  assert.doesNotThrow(() => markPreloaderSessionPlayed('test_key'));
+test('prefersReducedMotion returns false safely when window is unavailable', () => {
+  assert.equal(prefersReducedMotion(), false);
 });

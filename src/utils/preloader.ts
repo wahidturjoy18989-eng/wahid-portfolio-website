@@ -114,24 +114,6 @@ export function formatPreloaderPercent(ratio: number): string {
   return value < 10 ? `0${value}` : String(value);
 }
 
-export function hasPlayedPreloaderSession(key: string): boolean {
-  if (typeof window === 'undefined') return true;
-  try {
-    return window.sessionStorage.getItem(key) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function markPreloaderSessionPlayed(key: string): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.sessionStorage.setItem(key, '1');
-  } catch {
-    // Ignore storage quota / privacy mode restrictions cleanly.
-  }
-}
-
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return false;
