@@ -40,7 +40,7 @@ export function buildPreloaderPhases(totalDurationMs: number): PreloaderPhases {
     shutterDelayMs - Math.round(160 * scale),
   );
   const counterFadeMs = Math.max(80, shutterDelayMs - counterFadeDelayMs);
-  const heroRevealMs = shutterDelayMs + Math.round(shutterMs * 0.32);
+  const heroRevealMs = shutterDelayMs + Math.round(shutterMs * 0.14);
 
   return {
     totalMs: safeTotal,

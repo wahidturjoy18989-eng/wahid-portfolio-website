@@ -645,12 +645,15 @@
   right: 0;
   height: 2px;
   background-color: var(--pl-accent, #E6FF00);
+  box-shadow:
+    0 0 18px rgba(230, 255, 0, 0.55),
+    0 0 6px rgba(230, 255, 0, 0.85);
   opacity: 0;
   will-change: opacity;
   animation:
-    arcade-preloader-fade-in 60ms linear var(--pl-shutter-delay, 1400ms) forwards,
-    arcade-preloader-fade-out var(--pl-line-fade-ms, 460ms) ease-out
-      var(--pl-shutter-delay, 1400ms) forwards;
+    arcade-preloader-fade-in 30ms linear var(--pl-shutter-delay, 1400ms) forwards,
+    arcade-preloader-fade-out calc(var(--pl-shutter-ms, 850ms) * 0.72) ease-out
+      calc(var(--pl-shutter-delay, 1400ms) + 80ms) forwards;
 }
 
 .arcade-preloader-seam--top {
@@ -669,6 +672,9 @@
   height: 14px;
   border-radius: 9999px;
   background-color: var(--pl-accent, #E6FF00);
+  box-shadow:
+    0 0 18px rgba(230, 255, 0, 0.82),
+    0 0 42px rgba(230, 255, 0, 0.36);
   opacity: 0;
   will-change: transform, opacity;
   animation:
@@ -685,6 +691,7 @@
   height: 24px;
   border-radius: 9999px;
   border: 2px solid var(--pl-accent, #E6FF00);
+  box-shadow: 0 0 14px rgba(230, 255, 0, 0.35);
   opacity: 0;
   will-change: transform, opacity;
   animation: arcade-preloader-ring var(--pl-dot-ms, 500ms) ease-out 80ms forwards;
@@ -698,7 +705,7 @@
   height: 4px;
   transform: translate3d(0, -50%, 0);
   will-change: opacity;
-  animation: arcade-preloader-fade-out var(--pl-line-fade-ms, 460ms) ease-out
+  animation: arcade-preloader-fade-out 50ms linear
     var(--pl-shutter-delay, 1400ms) forwards;
 }
 
@@ -709,6 +716,7 @@
   width: 100%;
   height: 4px;
   background-color: var(--pl-accent, #E6FF00);
+  box-shadow: 0 0 12px rgba(230, 255, 0, 0.45);
   transform-origin: center center;
   transform: translate3d(0, -50%, 0) scale3d(0.01, 1, 1);
   opacity: 0;
@@ -725,8 +733,8 @@
   height: 4px;
   background-color: var(--pl-accent, #E6FF00);
   box-shadow:
-    0 0 22px var(--pl-accent, #E6FF00),
-    0 0 8px var(--pl-accent, #E6FF00);
+    0 0 24px var(--pl-accent, #E6FF00),
+    0 0 10px var(--pl-accent, #E6FF00);
   transform: translate3d(0, -50%, 0);
   opacity: 0;
   will-change: opacity;
