@@ -23,6 +23,7 @@ export function Footer() {
           <div className="space-y-1.5">
             <a
               href="#top"
+              aria-label="Wahid, back to top"
               className="group inline-flex items-center min-h-[44px] font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
             >
               <BrandLogo />

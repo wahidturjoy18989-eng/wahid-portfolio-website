@@ -7,6 +7,7 @@ export interface ProjectItem {
   liveUrl: string;
   displayDomain: string;
   screenshotUrl: string;
+  screenshotSrcSet?: string;
   screenshotAlt: string;
   width: number;
   height: number;
@@ -58,7 +59,11 @@ export const PROFILE = {
   brand: 'WebCraft Africa',
   oneLineIdentity:
     'Freelance web developer in Bangladesh and founder of WebCraft Africa, building fast, dependable websites for small businesses.',
+  heroWebpSrcSet:
+    '/assets/images/wahid-portrait-hero-480.webp 480w, /assets/images/wahid-portrait-hero.webp 800w',
+  avatarWebpSrc: '/assets/images/wahid-portrait-avatar.webp',
   portraitCandidates: [
+    '/assets/images/wahid-portrait-hero.webp',
     '/assets/aistudio/wahid-portrait-cutout_5de7cc24.png',
     '/assets/wahid-portrait-cutout.png',
     '/assets/images/wahid-portrait.png',
@@ -152,6 +157,8 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://flying-dragon-fc.netlify.app/',
     displayDomain: 'flying-dragon-fc.netlify.app',
     screenshotUrl: '/assets/images/flying-dragon-fc.webp',
+    screenshotSrcSet:
+      '/assets/images/flying-dragon-fc-640.webp 640w, /assets/images/flying-dragon-fc.webp 1200w',
     screenshotAlt:
       'Live screenshot of the Flying Dragon FC official website showing the club hero, navigation, and emblem.',
     width: 1200,
@@ -166,6 +173,8 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://dhaka-futsal-supercup.netlify.app',
     displayDomain: 'dhaka-futsal-supercup.netlify.app',
     screenshotUrl: '/assets/images/dhaka-futsal-supercup.webp',
+    screenshotSrcSet:
+      '/assets/images/dhaka-futsal-supercup-640.webp 640w, /assets/images/dhaka-futsal-supercup.webp 1200w',
     screenshotAlt:
       'Live screenshot of the Dhaka Futsal Supercup website showing the tournament banner and fixtures section.',
     width: 1200,

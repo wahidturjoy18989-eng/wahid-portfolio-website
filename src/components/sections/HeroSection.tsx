@@ -117,13 +117,26 @@ export function HeroSection({heroReady = true}: HeroSectionProps) {
               />
 
               {portraitSrc ? (
-                <img
-                  src={portraitSrc}
-                  alt="Portrait of Wahid, freelance web developer and founder of WebCraft Africa"
-                  referrerPolicy="no-referrer"
-                  onError={handlePortraitError}
-                  className="relative z-10 w-full h-full object-cover object-[50%_76%] select-none"
-                />
+                <picture className="relative z-10 w-full h-full block">
+                  {candidateIdx === 0 ? (
+                    <source
+                      type="image/webp"
+                      srcSet={PROFILE.heroWebpSrcSet}
+                      sizes="(max-width: 640px) 360px, 420px"
+                    />
+                  ) : null}
+                  <img
+                    src={portraitSrc}
+                    alt="Portrait of Wahid, freelance web developer and founder of WebCraft Africa"
+                    width={800}
+                    height={1067}
+                    decoding="async"
+                    fetchPriority="high"
+                    referrerPolicy="no-referrer"
+                    onError={handlePortraitError}
+                    className="w-full h-full object-cover object-[50%_76%] select-none"
+                  />
+                </picture>
               ) : (
                 <div className="relative z-10 text-center p-6 font-mono text-sm text-[var(--inverted-text)]">
                   Portrait image unavailable.

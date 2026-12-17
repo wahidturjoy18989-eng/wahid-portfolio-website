@@ -52,6 +52,8 @@ export function ProjectsSection() {
                       {!hasFailed ? (
                         <img
                           src={project.screenshotUrl}
+                          srcSet={project.screenshotSrcSet}
+                          sizes="(max-width: 1024px) 100vw, 520px"
                           alt={project.screenshotAlt}
                           width={project.width}
                           height={project.height}

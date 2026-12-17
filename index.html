@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wahid — Freelance Web Developer</title>
+    <title>Wahid — Freelance Web Developer | WebCraft Africa</title>
     <meta
       name="description"
-      content="Building Modern &amp; Creative Digital Experiences."
+      content="Wahid — Freelance Web Developer in Bangladesh &amp; founder of WebCraft Africa. Building fast websites, landing pages &amp; WhatsApp agents for small businesses."
     />
     <meta name="author" content="Wahid" />
     <meta name="robots" content="index, follow" />
@@ -14,17 +14,20 @@
       name="google-site-verification"
       content="NXP9J1gfeGonpn4yVO9Smg74_q5LQ0p6O8iNlzRpwaM"
     />
-    <link rel="canonical" href="https://wahidweb.netlify.app" />
+    <link rel="canonical" href="https://wahidweb.netlify.app/" />
 
     <!-- Open Graph (WhatsApp, Facebook, Messenger, LinkedIn, Telegram) -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Wahid" />
+    <meta property="og:site_name" content="Wahid — WebCraft Africa" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://wahidweb.netlify.app" />
-    <meta property="og:title" content="Wahid — Freelance Web Developer" />
+    <meta property="og:url" content="https://wahidweb.netlify.app/" />
+    <meta
+      property="og:title"
+      content="Wahid — Freelance Web Developer | WebCraft Africa"
+    />
     <meta
       property="og:description"
-      content="Building Modern &amp; Creative Digital Experiences."
+      content="Wahid — Freelance Web Developer in Bangladesh &amp; founder of WebCraft Africa. Building fast websites, landing pages &amp; WhatsApp agents for small businesses."
     />
     <meta
       property="og:image"
@@ -44,11 +47,14 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://wahidweb.netlify.app" />
-    <meta name="twitter:title" content="Wahid — Freelance Web Developer" />
+    <meta name="twitter:url" content="https://wahidweb.netlify.app/" />
+    <meta
+      name="twitter:title"
+      content="Wahid — Freelance Web Developer | WebCraft Africa"
+    />
     <meta
       name="twitter:description"
-      content="Building Modern &amp; Creative Digital Experiences."
+      content="Wahid — Freelance Web Developer in Bangladesh &amp; founder of WebCraft Africa. Building fast websites, landing pages &amp; WhatsApp agents for small businesses."
     />
     <meta
       name="twitter:image"
@@ -63,21 +69,85 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Wahid",
-        "jobTitle": "Freelance Web Developer",
-        "description": "Building Modern & Creative Digital Experiences.",
-        "url": "https://wahidweb.netlify.app",
-        "image": "https://wahidweb.netlify.app/assets/images/og-preview.jpg",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "WebCraft Africa"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://wahidweb.netlify.app/#organization",
+            "name": "WebCraft Africa",
+            "url": "https://wahidweb.netlify.app/",
+            "founder": {
+              "@id": "https://wahidweb.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://wahidweb.netlify.app/#person",
+            "name": "Wahid",
+            "jobTitle": "Freelance Web Developer",
+            "description": "Freelance web developer in Bangladesh and founder of WebCraft Africa, building fast, dependable websites for small businesses.",
+            "url": "https://wahidweb.netlify.app/",
+            "image": "https://wahidweb.netlify.app/assets/images/og-preview.jpg",
+            "email": "mailto:wahidturjoy18989@gmail.com",
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Bangladesh"
+            },
+            "worksFor": {
+              "@id": "https://wahidweb.netlify.app/#organization"
+            },
+            "knowsAbout": [
+              "Web Development",
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Tailwind CSS",
+              "Vite",
+              "WhatsApp Agents",
+              "Small Business Websites"
+            ],
+            "sameAs": [
+              "https://www.facebook.com/profile.php?id=61596251984127",
+              "https://www.instagram.com/m.a.wahid12",
+              "https://www.linkedin.com/in/wahid-turjoy-2a9118448"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://wahidweb.netlify.app/#website",
+            "name": "Wahid — WebCraft Africa",
+            "url": "https://wahidweb.netlify.app/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://wahidweb.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://wahidweb.netlify.app/#webpage",
+            "url": "https://wahidweb.netlify.app/",
+            "name": "Wahid — Freelance Web Developer | WebCraft Africa",
+            "isPartOf": {
+              "@id": "https://wahidweb.netlify.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://wahidweb.netlify.app/#person"
+            }
+          }
+        ]
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/images/wahid-portrait-hero.webp"
+      imagesrcset="/assets/images/wahid-portrait-hero-480.webp 480w, /assets/images/wahid-portrait-hero.webp 800w"
+      imagesizes="(max-width: 640px) 360px, 420px"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

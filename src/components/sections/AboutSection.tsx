@@ -28,14 +28,14 @@ export function AboutSection() {
                 {ABOUT_CONTENT.facts.map((fact) => (
                   <div
                     key={fact.label}
-                    className="bg-[var(--inverted-bg)] p-5 flex flex-col justify-between gap-2 transition-colors duration-150 hover:bg-[var(--inverted-bg)]"
+                    className="bg-[var(--inverted-bg)] p-5 flex flex-col-reverse justify-between gap-2 transition-colors duration-150 hover:bg-[var(--inverted-bg)]"
                   >
-                    <dd className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--light-text)] leading-tight">
-                      {fact.value}
-                    </dd>
                     <dt className="font-mono text-xs uppercase tracking-wider font-semibold text-[var(--light-text-muted)]">
                       {fact.label}
                     </dt>
+                    <dd className="m-0 font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--light-text)] leading-tight">
+                      {fact.value}
+                    </dd>
                   </div>
                 ))}
               </dl>

@@ -14,10 +14,13 @@ import {
   buildWhatsAppServiceUrl,
 } from './portfolio';
 
-test('profile preserves verified owner identity and brand', () => {
+test('profile preserves verified owner identity, brand, and optimized portrait sources', () => {
   assert.equal(PROFILE.name, 'Wahid');
   assert.equal(PROFILE.location, 'Bangladesh');
   assert.equal(PROFILE.brand, 'WebCraft Africa');
+  assert.ok(PROFILE.heroWebpSrcSet.includes('.webp'));
+  assert.ok(PROFILE.avatarWebpSrc.endsWith('.webp'));
+  assert.ok(PROFILE.portraitCandidates[0].endsWith('.webp'));
 });
 
 test('about section includes exact required WebCraft Africa sentence', () => {
@@ -59,11 +62,13 @@ test('projects include exact two verified live projects with screenshots and liv
   const fdfc = PROJECTS[0];
   assert.equal(fdfc.liveUrl, 'https://flying-dragon-fc.netlify.app/');
   assert.ok(fdfc.screenshotUrl.endsWith('.webp'));
+  assert.ok(fdfc.screenshotSrcSet?.includes('640w'));
   assert.ok(fdfc.screenshotAlt.length > 10);
 
   const dfs = PROJECTS[1];
   assert.equal(dfs.liveUrl, 'https://dhaka-futsal-supercup.netlify.app');
   assert.ok(dfs.screenshotUrl.endsWith('.webp'));
+  assert.ok(dfs.screenshotSrcSet?.includes('640w'));
   assert.ok(dfs.screenshotAlt.length > 10);
 });
 

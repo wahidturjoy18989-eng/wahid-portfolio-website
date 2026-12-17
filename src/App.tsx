@@ -97,11 +97,20 @@ export default function App() {
         />
       ) : null}
 
+      {/* Keyboard Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10000] focus:px-4 focus:py-2.5 focus:bg-[var(--accent)] focus:text-[var(--ink-on-accent)] focus:font-display focus:font-bold focus:border-2 focus:border-[var(--border-strong)] focus:shadow-[4px_4px_0_var(--border-strong)]"
+      >
+        Skip to main content
+      </a>
+
       {/* Sticky Retro Arcade Header with Scroll Progress Bar */}
       <header className="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-xs border-b-2 border-[var(--border-strong)]">
         <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4 sm:gap-8">
           <a
             href="#top"
+            aria-label="Wahid, back to top"
             onClick={() => setMenuOpen(false)}
             className="group inline-flex items-center min-h-[44px] font-display text-xl sm:text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] whitespace-nowrap shrink-0 hover:text-[var(--accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
           >
@@ -228,7 +237,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <HeroSection heroReady={heroReady} />
         <AboutSection />
         <ServicesSection />
