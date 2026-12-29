@@ -1,8 +1,13 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import type {ReactNode} from 'react';
+import {motion, useReducedMotion} from 'motion/react';
 import {
-  ARCADE_OBSERVER_OPTIONS,
   ARCADE_REVEAL_STAGGER_MS,
+  MOTION_DURATION,
+  MOTION_EASE,
+  VIEWPORT_CONFIG,
 } from '../../utils/motionTokens';
+
+export type RevealDirection = 'up' | 'left' | 'right' | 'scale';
 
 interface RevealProps {
   children: ReactNode;
@@ -11,6 +16,23 @@ interface RevealProps {
   className?: string;
   immediate?: boolean;
   ready?: boolean;
+  direction?: RevealDirection;
+  distance?: number;
+  duration?: number;
+}
+
+function getInitialOffset(direction: RevealDirection, distance: number) {
+  switch (direction) {
+    case 'left':
+      return {opacity: 0, x: -distance, y: 0, scale: 1};
+    case 'right':
+      return {opacity: 0, x: distance, y: 0, scale: 1};
+    case 'scale':
+      return {opacity: 0, x: 0, y: Math.round(distance * 0.45), scale: 0.96};
+    case 'up':
+    default:
+      return {opacity: 0, x: 0, y: distance, scale: 1};
+  }
 }
 
 export function Reveal({
@@ -20,58 +42,41 @@ export function Reveal({
   className = '',
   immediate = false,
   ready = true,
+  direction = 'up',
+  distance = 22,
+  duration = MOTION_DURATION.reveal,
 }: RevealProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(() => immediate && ready);
+  const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
-    if (immediate) {
-      if (ready) {
-        setVisible(true);
-      }
-      return;
-    }
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
 
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) {
-      setVisible(true);
-      return;
-    }
-
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(entry.target);
-        }
-      }
-    }, ARCADE_OBSERVER_OPTIONS);
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [immediate, ready]);
-
-  const delayMs =
-    typeof staggerIndex === 'number'
-      ? staggerIndex * ARCADE_REVEAL_STAGGER_MS
-      : typeof delay === 'number'
-        ? Math.round(delay * 1000)
+  const delaySec =
+    typeof delay === 'number'
+      ? delay
+      : typeof staggerIndex === 'number'
+        ? (staggerIndex * ARCADE_REVEAL_STAGGER_MS) / 1000
         : 0;
 
+  const hidden = getInitialOffset(direction, distance);
+  const shown = {opacity: 1, x: 0, y: 0, scale: 1};
+
   return (
-    <div
-      ref={ref}
-      style={delayMs > 0 ? {transitionDelay: `${delayMs}ms`} : undefined}
-      className={`arcade-reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
+    <motion.div
+      initial={hidden}
+      animate={immediate ? (ready ? shown : hidden) : undefined}
+      whileInView={immediate ? undefined : shown}
+      viewport={immediate ? undefined : VIEWPORT_CONFIG}
+      transition={{
+        duration,
+        delay: delaySec,
+        ease: MOTION_EASE.editorial,
+      }}
+      className={`will-change-transform ${className}`.trim()}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -92,8 +97,8 @@ export function SectionDivider({
       className={`arcade-marquee-band ${className}`.trim()}
     >
       <div className="arcade-marquee-track">
-        <span className="pr-6">{repeated}</span>
-        <span className="pr-6">{repeated}</span>
+        <span className="pr-8">{repeated}</span>
+        <span className="pr-8">{repeated}</span>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import {CONTACT_CHANNELS, type ContactChannelId} from '../../data/portfolio';
+import {MagneticWrap} from './motion';
 import {Reveal} from './Reveal';
 
 export function WhatsAppBrandIcon({className = 'w-5 h-5'}: {className?: string}) {
@@ -103,17 +104,19 @@ export function SocialIconDock({label = 'Social and direct contact links'}: Soci
 
         return (
           <li key={channel.id}>
-            <Reveal staggerIndex={index}>
-              <a
-                href={channel.href}
-                target={channel.external ? '_blank' : undefined}
-                rel={channel.external ? 'noopener noreferrer' : undefined}
-                aria-label={channel.ariaLabel}
-                title={channel.label}
-                className="arcade-btn arcade-btn--icon"
-              >
-                <Icon className="w-5 h-5" />
-              </a>
+            <Reveal staggerIndex={index} direction="scale">
+              <MagneticWrap strength={6}>
+                <a
+                  href={channel.href}
+                  target={channel.external ? '_blank' : undefined}
+                  rel={channel.external ? 'noopener noreferrer' : undefined}
+                  aria-label={channel.ariaLabel}
+                  title={channel.label}
+                  className="arcade-btn arcade-btn--icon"
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
+              </MagneticWrap>
             </Reveal>
           </li>
         );

@@ -247,11 +247,11 @@
   box-shadow: var(--shadow-offset) var(--border);
 }
 
-/* Inverted Image Frame (white card, black bottom bar, lime offset shadow) */
+/* Framed Card (carbon surface, white 2px border, lime hard offset shadow) */
 .arcade-frame {
   position: relative;
-  background-color: var(--inverted-bg);
-  color: var(--inverted-text);
+  background-color: var(--surface);
+  color: var(--text);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-sharp);
   box-shadow: 8px 8px 0 var(--accent);
@@ -272,15 +272,15 @@
   box-shadow: none;
 }
 
-/* Top corner bracket marks inside inverted frames */
+/* Top corner bracket marks inside framed media */
 .arcade-corner-tl {
   position: absolute;
   top: 10px;
   left: 10px;
   width: 18px;
   height: 18px;
-  border-top: 3px solid var(--ink-on-accent);
-  border-left: 3px solid var(--ink-on-accent);
+  border-top: 3px solid var(--accent);
+  border-left: 3px solid var(--accent);
   pointer-events: none;
   z-index: 20;
 }
@@ -291,8 +291,8 @@
   right: 10px;
   width: 18px;
   height: 18px;
-  border-top: 3px solid var(--ink-on-accent);
-  border-right: 3px solid var(--ink-on-accent);
+  border-top: 3px solid var(--accent);
+  border-right: 3px solid var(--accent);
   pointer-events: none;
   z-index: 20;
 }
@@ -366,7 +366,7 @@
   animation: arcade-blink 1.1s steps(1, end) infinite;
 }
 
-/* Circular brand avatar hover: subtle lift, 6deg tilt, tiny hard lime shadow */
+/* Circular brand avatar with hover lift & tilt */
 .arcade-brand-avatar {
   transition:
     transform var(--transition-arcade),
@@ -433,85 +433,6 @@
 .arcade-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-}
-
-/* ==========================================================================
-   White Alternating Section Theme (.arcade-section-light)
-   Background #FFFFFF, black/dark-grey text, 2px black borders, hard shadows
-   ========================================================================== */
-
-.arcade-section-light {
-  background-color: var(--inverted-bg);
-  color: var(--light-text-muted);
-  background-image:
-    linear-gradient(to right, rgba(10, 10, 12, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 12, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.arcade-section-light .arcade-section-title {
-  color: var(--light-text);
-}
-
-/* Never lime text directly on white: black badge with lime text */
-.arcade-section-light .arcade-eyebrow {
-  display: inline-block;
-  background-color: var(--bg);
-  color: var(--accent);
-  padding: 0.25rem 0.625rem;
-}
-
-.arcade-section-light .arcade-mono-caption {
-  color: var(--light-text-muted);
-}
-
-.arcade-section-light .arcade-card,
-.arcade-section-light .arcade-panel {
-  background-color: var(--inverted-bg);
-  color: var(--light-text-muted);
-  border: 2px solid var(--bg);
-  box-shadow: var(--shadow-offset) var(--bg);
-}
-
-.arcade-section-light .arcade-btn--primary {
-  background-color: var(--accent);
-  color: var(--ink-on-accent);
-  border: 2px solid var(--bg);
-  box-shadow: var(--shadow-offset) var(--bg);
-}
-
-.arcade-section-light .arcade-btn--secondary {
-  background-color: var(--bg);
-  color: var(--text);
-  border: 2px solid var(--bg);
-  box-shadow: var(--shadow-offset) var(--border);
-}
-
-@media (hover: hover) {
-  .arcade-section-light .arcade-card:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-offset-hover) var(--bg);
-    border-color: var(--bg);
-  }
-
-  .arcade-section-light .arcade-btn--primary:not(:disabled):hover {
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-offset-hover) var(--bg);
-  }
-
-  .arcade-section-light .arcade-btn--secondary:not(:disabled):hover {
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-offset-hover) var(--bg);
-    background-color: var(--accent);
-    color: var(--ink-on-accent);
-    border-color: var(--bg);
-  }
-}
-
-.arcade-section-light .arcade-card:active,
-.arcade-section-light .arcade-btn:not(:disabled):active {
-  transform: translate(0, 0);
-  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -842,6 +763,344 @@
 }
 
 /* ==========================================================================
+   Hero Statistics Badges & Cards (Subtle Counter Meter & Hover Tactility)
+   ========================================================================== */
+
+.arcade-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  transition:
+    transform var(--transition-arcade),
+    box-shadow var(--transition-arcade),
+    border-color var(--transition-arcade),
+    color var(--transition-arcade);
+}
+
+.arcade-hp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 960ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+.arcade-stat-badge--meter[data-ready='true'] .arcade-hp-bar {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .arcade-stat-badge--accent:hover {
+    transform: translate3d(-1px, -2px, 0);
+    box-shadow: 2px 2px 0 var(--border-strong);
+  }
+
+  .arcade-stat-badge--meter:hover {
+    transform: translate3d(-1px, -2px, 0);
+    border-color: var(--accent);
+    color: var(--text);
+    box-shadow: 2px 2px 0 var(--accent);
+  }
+}
+
+.arcade-stat-card {
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 4px 4px 0 var(--border);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform var(--transition-arcade),
+    box-shadow var(--transition-arcade),
+    border-color var(--transition-arcade),
+    background-color var(--transition-arcade);
+}
+
+.arcade-stat-card-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arcade-stat-card-value {
+  transform-origin: left center;
+  transition:
+    transform var(--transition-arcade),
+    color var(--transition-arcade);
+}
+
+.arcade-stat-card-arrow {
+  transition:
+    transform var(--transition-arcade),
+    color var(--transition-arcade);
+}
+
+@media (hover: hover) {
+  .arcade-stat-card:hover {
+    transform: translate3d(-3px, -3px, 0);
+    border-color: var(--accent);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+
+  .arcade-stat-card:hover .arcade-stat-card-bar {
+    transform: scaleX(1);
+  }
+
+  .arcade-stat-card:hover .arcade-stat-card-value {
+    color: var(--accent);
+    transform: scale(1.04);
+  }
+
+  .arcade-stat-card:hover .arcade-stat-card-arrow {
+    color: var(--accent);
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.arcade-stat-card:active {
+  transform: translate3d(0, 0, 0);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Unified Motion System: 3D Tilt Sheen, Ambient Atmosphere & Orbital Drift
+   ========================================================================== */
+
+/* 3D Perspective Tilt wrapper + zero-rerender cursor spotlight */
+.tilt-card-perspective {
+  --tilt-x: 50%;
+  --tilt-y: 50%;
+  --tilt-sheen: 0;
+  perspective: 1100px;
+}
+
+.tilt-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: var(--tilt-sheen);
+  background: radial-gradient(
+    420px circle at var(--tilt-x) var(--tilt-y),
+    rgba(230, 255, 0, 0.18),
+    rgba(230, 255, 0, 0.04) 40%,
+    transparent 70%
+  );
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: inherit;
+}
+
+.tilt-card-perspective[data-surface='light'] .tilt-card-sheen {
+  background: radial-gradient(
+    400px circle at var(--tilt-x) var(--tilt-y),
+    rgba(230, 255, 0, 0.14),
+    rgba(230, 255, 0, 0.02) 42%,
+    transparent 72%
+  );
+}
+
+/* Lightweight GPU-composited ambient lime atmosphere behind dark sections */
+@keyframes ambient-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.06);
+    opacity: 0.88;
+  }
+}
+
+@keyframes ambient-scan-sweep {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.5;
+  }
+  82% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+  }
+}
+
+.ambient-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.ambient-orb--a {
+  width: clamp(260px, 38vw, 520px);
+  height: clamp(260px, 38vw, 520px);
+  background: radial-gradient(
+    circle,
+    rgba(230, 255, 0, 0.14) 0%,
+    rgba(230, 255, 0, 0.04) 48%,
+    rgba(230, 255, 0, 0) 76%
+  );
+  animation: ambient-drift-a 16s ease-in-out infinite;
+}
+
+.ambient-orb--b {
+  width: clamp(220px, 30vw, 420px);
+  height: clamp(220px, 30vw, 420px);
+  background: radial-gradient(
+    circle,
+    rgba(230, 255, 0, 0.1) 0%,
+    rgba(230, 255, 0, 0.02) 52%,
+    rgba(230, 255, 0, 0) 78%
+  );
+  animation: ambient-drift-b 20s ease-in-out infinite;
+}
+
+.ambient-atmosphere[data-variant='hero'] .ambient-orb--a {
+  top: -120px;
+  right: -80px;
+}
+
+.ambient-atmosphere[data-variant='hero'] .ambient-orb--b {
+  bottom: -140px;
+  left: -100px;
+}
+
+.ambient-atmosphere[data-variant='services'] .ambient-orb--a {
+  top: 12%;
+  left: -120px;
+  opacity: 0.55;
+}
+
+.ambient-atmosphere[data-variant='services'] .ambient-orb--b {
+  bottom: 4%;
+  right: -100px;
+  opacity: 0.45;
+}
+
+.ambient-atmosphere[data-variant='contact'] .ambient-orb--a {
+  top: 0;
+  left: 50%;
+  margin-left: -220px;
+  opacity: 0.65;
+}
+
+.ambient-atmosphere[data-variant='contact'] .ambient-orb--b {
+  bottom: -100px;
+  right: -60px;
+  opacity: 0.5;
+}
+
+.ambient-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(230, 255, 0, 0) 0%,
+    rgba(230, 255, 0, 0.22) 50%,
+    rgba(230, 255, 0, 0) 100%
+  );
+  animation: ambient-scan-sweep 11s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Slow orbital spin on hero portrait dashed ring */
+@keyframes arcade-slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arcade-hero-ring-spin {
+  animation: arcade-slow-spin 42s linear infinite;
+  will-change: transform;
+}
+
+/* Active scroll-spy header link */
+.arcade-nav-link[data-active='true'] {
+  color: var(--accent);
+}
+
+.arcade-nav-link[data-active='true']::after {
+  opacity: 0;
+}
+
+.arcade-nav-link-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* Header scroll elevation state */
+.arcade-header {
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arcade-header[data-scrolled='true'] {
+  background-color: rgba(10, 10, 12, 0.98);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+/* Horizontal showcase track aligns flush with site container gutters on desktop */
+.horizontal-pinned-track {
+  padding-left: max(1.5rem, calc((100vw - var(--container-max)) / 2 + 2rem));
+  padding-right: max(1.5rem, calc((100vw - var(--container-max)) / 2 + 2rem));
+}
+
+/* Clean touch scroll-snap viewport without distracting desktop scrollbars */
+.horizontal-touch-viewport {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.horizontal-touch-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
    Reduced Motion Compliance
    ========================================================================== */
 
@@ -851,18 +1110,31 @@
   .arcade-card,
   .arcade-frame,
   .arcade-nav-link::after,
-  .arcade-brand-avatar {
+  .arcade-brand-avatar,
+  .arcade-stat-badge,
+  .arcade-hp-bar,
+  .arcade-stat-card,
+  .arcade-stat-card-bar,
+  .arcade-stat-card-value,
+  .arcade-stat-card-arrow,
+  .tilt-card-sheen {
     transition: none;
+  }
+
+  .arcade-hp-bar {
+    transform: scaleX(1);
   }
 
   .arcade-btn:not(:disabled):hover,
   .arcade-btn--icon:not(:disabled):hover,
   .arcade-card:hover,
-  .arcade-section-light .arcade-card:hover,
-  .arcade-section-light .arcade-btn--primary:not(:disabled):hover,
-  .arcade-section-light .arcade-btn--secondary:not(:disabled):hover,
   .arcade-frame--interactive:hover,
   .group:hover .arcade-brand-avatar,
+  .arcade-stat-badge--accent:hover,
+  .arcade-stat-badge--meter:hover,
+  .arcade-stat-card:hover,
+  .arcade-stat-card:hover .arcade-stat-card-value,
+  .arcade-stat-card:hover .arcade-stat-card-arrow,
   .arcade-btn:not(:disabled):hover .lucide-arrow-up-right,
   .arcade-btn:not(:disabled):hover .lucide-arrow-down {
     transform: none;
@@ -877,9 +1149,16 @@
   .arcade-preloader-glow,
   .arcade-preloader-meta,
   .arcade-preloader-shutter,
-  .arcade-preloader-seam {
+  .arcade-preloader-seam,
+  .ambient-orb,
+  .ambient-scan-line,
+  .arcade-hero-ring-spin {
     animation: none;
     will-change: auto;
+  }
+
+  .ambient-scan-line {
+    display: none;
   }
 
   .arcade-reveal {
