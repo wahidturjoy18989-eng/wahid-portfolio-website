@@ -1,7 +1,7 @@
 import {Fragment, useRef} from 'react';
-import {motion, useInView, useReducedMotion} from 'motion/react';
+import {motion, useInView} from 'motion/react';
+import {useMotionProfile} from '../../../hooks/useMotionProfile';
 import {
-  MOTION_DURATION,
   MOTION_EASE,
   splitIntoWords,
   splitWordIntoChars,
@@ -21,6 +21,7 @@ export interface SplitWordsProps {
 /**
  * Masked word-by-word vertical reveal driven by a single parent `useInView` observer
  * on the unclipped wrapper so words never get stuck invisible during fast scrolls or anchor jumps.
+ * Calibrates timing & rhythm smoothly across desktop, laptop, and mobile.
  */
 export function SplitWords({
   text,
@@ -28,19 +29,21 @@ export function SplitWords({
   immediate = false,
   ready = true,
   delay = 0,
-  stagger = 0.042,
-  duration = MOTION_DURATION.word,
+  stagger,
+  duration,
 }: SplitWordsProps) {
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
   const rootRef = useRef<HTMLSpanElement | null>(null);
   const inView = useInView(rootRef, {once: true, amount: 'some'});
   const words = splitIntoWords(text);
 
-  if (prefersReduced || words.length === 0) {
+  if (profile.tier === 'reduced' || words.length === 0) {
     return <span className={className}>{text}</span>;
   }
 
   const isVisible = immediate ? ready : inView;
+  const resolvedStagger = typeof stagger === 'number' ? stagger : profile.wordStagger;
+  const resolvedDuration = typeof duration === 'number' ? duration : profile.wordDuration;
 
   return (
     <span ref={rootRef} className={className} aria-label={text}>
@@ -48,7 +51,7 @@ export function SplitWords({
         <Fragment key={`${word}-${index}`}>
           <span
             aria-hidden="true"
-            className="inline-block overflow-hidden align-top pb-[0.12em] -mb-[0.12em]"
+            className="inline-block overflow-hidden align-top pb-[0.14em] -mb-[0.14em]"
           >
             <motion.span
               className="inline-block will-change-transform"
@@ -59,8 +62,8 @@ export function SplitWords({
                   : {y: '112%', opacity: 0}
               }
               transition={{
-                duration,
-                delay: delay + index * stagger,
+                duration: resolvedDuration,
+                delay: delay + index * resolvedStagger,
                 ease: MOTION_EASE.editorial,
               }}
             >
@@ -86,7 +89,7 @@ export interface SplitCharsProps {
 
 /**
  * Character-by-character kinetic baseline reveal driven by a single parent `useInView` observer
- * on the unclipped wrapper so glyphs always fire synchronously and cleanly.
+ * on the unclipped wrapper so glyphs always fire synchronously and glide calmly into place.
  */
 export function SplitChars({
   text,
@@ -94,19 +97,21 @@ export function SplitChars({
   immediate = false,
   ready = true,
   delay = 0,
-  stagger = 0.032,
-  duration = MOTION_DURATION.char,
+  stagger,
+  duration,
 }: SplitCharsProps) {
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
   const rootRef = useRef<HTMLSpanElement | null>(null);
   const inView = useInView(rootRef, {once: true, amount: 'some'});
   const chars = splitWordIntoChars(text);
 
-  if (prefersReduced || chars.length === 0) {
+  if (profile.tier === 'reduced' || chars.length === 0) {
     return <span className={className}>{text}</span>;
   }
 
   const isVisible = immediate ? ready : inView;
+  const resolvedStagger = typeof stagger === 'number' ? stagger : profile.charStagger;
+  const resolvedDuration = typeof duration === 'number' ? duration : profile.charDuration;
 
   return (
     <span
@@ -118,19 +123,19 @@ export function SplitChars({
         <span
           key={`${char}-${index}`}
           aria-hidden="true"
-          className="inline-block overflow-hidden align-top pb-[0.14em] -mb-[0.14em]"
+          className="inline-block overflow-hidden align-top pb-[0.16em] -mb-[0.16em]"
         >
           <motion.span
             className="inline-block will-change-transform"
-            initial={{y: '115%', opacity: 0, rotate: 2}}
+            initial={{y: '115%', opacity: 0, rotate: profile.tier === 'mobile' ? 1.5 : 2.5}}
             animate={
               isVisible
                 ? {y: '0%', opacity: 1, rotate: 0}
-                : {y: '115%', opacity: 0, rotate: 2}
+                : {y: '115%', opacity: 0, rotate: profile.tier === 'mobile' ? 1.5 : 2.5}
             }
             transition={{
-              duration,
-              delay: delay + index * stagger,
+              duration: resolvedDuration,
+              delay: delay + index * resolvedStagger,
               ease: MOTION_EASE.editorial,
             }}
           >

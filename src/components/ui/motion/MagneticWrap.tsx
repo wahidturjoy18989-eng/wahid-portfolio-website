@@ -1,5 +1,6 @@
 import {useRef, type PointerEvent, type ReactNode} from 'react';
-import {motion, useMotionValue, useReducedMotion, useSpring} from 'motion/react';
+import {motion, useMotionValue, useSpring} from 'motion/react';
+import {useMotionProfile} from '../../../hooks/useMotionProfile';
 import {MOTION_SPRING, computeMagneticOffset} from '../../../utils/motionTokens';
 
 export interface MagneticWrapProps {
@@ -11,14 +12,14 @@ export interface MagneticWrapProps {
 
 /**
  * Tactile cursor-magnetic pull using motion values & springs (zero React re-renders).
- * Automatically inert on touch devices and prefers-reduced-motion.
+ * Automatically inert on touch devices, compact mobile viewports, and prefers-reduced-motion.
  */
 export function MagneticWrap({
   children,
   className = '',
   strength = 7,
 }: MagneticWrapProps) {
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
   const ref = useRef<HTMLDivElement | null>(null);
 
   const rawX = useMotionValue(0);
@@ -27,7 +28,7 @@ export function MagneticWrap({
   const y = useSpring(rawY, MOTION_SPRING.magnetic);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (prefersReduced || event.pointerType === 'touch') return;
+    if (!profile.enablePointerFX || event.pointerType === 'touch') return;
     const node = ref.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
@@ -41,8 +42,8 @@ export function MagneticWrap({
     rawY.set(0);
   };
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+  if (!profile.enablePointerFX) {
+    return <div className={`inline-block ${className}`.trim()}>{children}</div>;
   }
 
   return (

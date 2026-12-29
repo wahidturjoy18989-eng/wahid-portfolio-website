@@ -4,6 +4,8 @@
  */
 
 import {useCallback, useEffect, useState, type CSSProperties} from 'react';
+import gsap from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import {MotionConfig, motion, useScroll, useSpring} from 'motion/react';
 import {AboutSection} from './components/sections/AboutSection';
@@ -20,12 +22,15 @@ import {Preloader} from './components/ui/Preloader';
 import {WhatsAppBrandIcon} from './components/ui/SocialIconDock';
 import {MagneticWrap, SectionPulseCurtain} from './components/ui/motion';
 import {WHATSAPP_URL} from './data/portfolio';
+import {MotionProfileProvider} from './hooks/useMotionProfile';
 import {
   MOTION_EASE,
   MOTION_SPRING,
   resolveActiveSectionId,
 } from './utils/motionTokens';
 import {prefersReducedMotion} from './utils/preloader';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
   {id: 'about', label: 'About', href: '#about'},
@@ -54,6 +59,10 @@ export default function App() {
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderMounted(false);
+    // Sync ScrollTrigger pin positions once the shutter exits & layout settles
+    window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
   }, []);
 
   const triggerSectionPulse = useCallback(() => {
@@ -114,6 +123,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <MotionProfileProvider>
       <div className="relative min-h-screen overflow-x-clip arcade-grid-bg text-[var(--text-muted)]">
         {preloaderMounted ? (
           <Preloader
@@ -135,9 +145,9 @@ export default function App() {
         {/* Sticky Retro Arcade Header with Spring Scroll Progress & Scroll-Spy Nav */}
         <motion.header
           data-scrolled={isScrolled ? 'true' : 'false'}
-          initial={shouldPreload ? {y: -14, opacity: 0} : false}
-          animate={heroReady ? {y: 0, opacity: 1} : {y: -14, opacity: 0}}
-          transition={{duration: 0.56, ease: MOTION_EASE.editorial}}
+          initial={shouldPreload ? {y: -16, opacity: 0} : false}
+          animate={heroReady ? {y: 0, opacity: 1} : {y: -16, opacity: 0}}
+          transition={{duration: 0.78, ease: MOTION_EASE.editorial}}
           className="arcade-header sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-xs border-b-2 border-[var(--border-strong)]"
         >
           <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4 sm:gap-8">
@@ -157,7 +167,7 @@ export default function App() {
 
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-5 lg:gap-6"
+              className="hidden lg:flex items-center gap-5 xl:gap-6"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -184,7 +194,7 @@ export default function App() {
             </nav>
 
             <div className="flex items-center gap-3 shrink-0">
-              <div className="hidden md:inline-flex">
+              <div className="hidden lg:inline-flex">
                 <MagneticWrap strength={6}>
                   <Button3D
                     href={WHATSAPP_URL}
@@ -207,7 +217,7 @@ export default function App() {
                 aria-controls="mobile-nav-drawer"
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="md:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[4px_4px_0_var(--border)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:translate-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[4px_4px_0_var(--border)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:translate-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 cursor-pointer"
               >
                 <span
                   aria-hidden="true"
@@ -232,9 +242,9 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile Drawer Navigation (always mounted for smooth open/close transitions) */}
+          {/* Mobile & Tablet Drawer Navigation (always mounted for smooth open/close transitions) */}
           <div
-            className="md:hidden arcade-mobile-drawer-wrap"
+            className="lg:hidden arcade-mobile-drawer-wrap"
             data-open={menuOpen ? 'true' : 'false'}
             aria-hidden={!menuOpen}
             inert={!menuOpen}
@@ -305,6 +315,7 @@ export default function App() {
 
         <Footer onNavigate={triggerSectionPulse} />
       </div>
+      </MotionProfileProvider>
     </MotionConfig>
   );
 }

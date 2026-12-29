@@ -1,5 +1,6 @@
 import {useRef, type PointerEvent, type ReactNode} from 'react';
-import {motion, useMotionValue, useReducedMotion, useSpring} from 'motion/react';
+import {motion, useMotionValue, useSpring} from 'motion/react';
+import {useMotionProfile} from '../../../hooks/useMotionProfile';
 import {MOTION_SPRING, computeTiltAngles} from '../../../utils/motionTokens';
 
 export interface TiltCardProps {
@@ -15,7 +16,7 @@ export interface TiltCardProps {
 
 /**
  * Physical 3D perspective tilt wrapper powered by Framer Motion springs and CSS custom properties
- * so moving the cursor never triggers React re-renders. Disabled automatically on touch & reduced motion.
+ * so moving the cursor never triggers React re-renders. Disabled automatically on touch, mobile & reduced motion.
  */
 export function TiltCard({
   children,
@@ -24,7 +25,7 @@ export function TiltCard({
   showSheen = true,
   surface = 'dark',
 }: TiltCardProps) {
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const rawRotateX = useMotionValue(0);
@@ -33,7 +34,7 @@ export function TiltCard({
   const rotateY = useSpring(rawRotateY, MOTION_SPRING.tilt);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (prefersReduced || event.pointerType === 'touch') return;
+    if (!profile.enablePointerFX || event.pointerType === 'touch') return;
     const node = containerRef.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
@@ -54,7 +55,7 @@ export function TiltCard({
     }
   };
 
-  if (prefersReduced) {
+  if (!profile.enablePointerFX) {
     return <div className={className}>{children}</div>;
   }
 

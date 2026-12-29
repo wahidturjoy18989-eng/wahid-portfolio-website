@@ -27,24 +27,20 @@ export function SkillsSection() {
             <p className="arcade-eyebrow tabular-nums">04 / Skills &amp; Tools</p>
           </Reveal>
           <h2 id="skills-heading" className="arcade-section-title">
-            <SplitWords text="Core stack and" stagger={0.032} />{' '}
+            <SplitWords text="Core stack and" />{' '}
             <SplitChars
               text="everyday"
-              delay={0.08}
-              stagger={0.018}
-              duration={0.42}
+              delay={0.18}
               className="text-[var(--accent)]"
             />{' '}
             <SplitChars
               text="tools"
-              delay={0.16}
-              stagger={0.02}
-              duration={0.42}
+              delay={0.38}
               className="text-[var(--accent)]"
             />
             .
           </h2>
-          <Reveal delay={0.16} distance={16}>
+          <Reveal delay={0.26}>
             <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[56ch] leading-[1.6]">
               The technologies, deployment workflow, and automation capabilities I use to build client websites.
             </p>
@@ -74,8 +70,6 @@ export function SkillsSection() {
                   {/* Category Heading Column */}
                   <AlternatingReveal
                     index={groupIndex}
-                    distance={22}
-                    scaleFrom={0.97}
                     className="lg:col-span-4 space-y-2"
                   >
                     <div className="flex items-center gap-3">
@@ -95,12 +89,7 @@ export function SkillsSection() {
                   <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {group.items.map((item, itemIndex) => (
                       <li key={item}>
-                        <AlternatingReveal
-                          index={itemIndex}
-                          distance={24}
-                          scaleFrom={0.96}
-                          stepSec={0.07}
-                        >
+                        <AlternatingReveal index={itemIndex}>
                           <div className="group arcade-card min-h-[54px] px-5 py-3.5 flex items-center justify-between gap-3">
                             <span className="text-base font-semibold text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent)]">
                               {item}

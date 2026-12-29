@@ -36,24 +36,20 @@ export function ProjectsSection() {
         <p className="arcade-eyebrow tabular-nums">03 / Projects</p>
       </Reveal>
       <h2 id="projects-heading" className="arcade-section-title">
-        <SplitWords text="Selected" stagger={0.035} />{' '}
+        <SplitWords text="Selected" />{' '}
         <SplitChars
           text="live"
-          delay={0.06}
-          stagger={0.02}
-          duration={0.42}
+          delay={0.14}
           className="text-[var(--accent)]"
         />{' '}
         <SplitChars
           text="work"
-          delay={0.11}
-          stagger={0.02}
-          duration={0.42}
+          delay={0.28}
           className="text-[var(--accent)]"
         />
         .
       </h2>
-      <Reveal delay={0.14} distance={14}>
+      <Reveal delay={0.24}>
         <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-[54ch] leading-[1.55]">
           Websites I built myself and launched live, captured directly from their published pages.
         </p>

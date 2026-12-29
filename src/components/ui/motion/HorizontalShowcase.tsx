@@ -197,19 +197,18 @@ export function HorizontalShowcase({
           scrollTrigger: {
             trigger: stage,
             start: () => `top ${getStickyHeaderOffsetPx()}px`,
-            end: () => `+=${computeHorizontalPinScrollDistance(getTravelDistance(), 1.15, 520)}`,
+            end: () => `+=${computeHorizontalPinScrollDistance(getTravelDistance(), 1.28, 620)}`,
             pin: true,
             pinSpacing: true,
-            scrub: 0.65,
+            scrub: 0.95,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onRefresh: (self) => {
               const idx = computeHorizontalActiveIndex(self.progress, panelCount);
               setActiveIfChanged(idx);
               if (progressBarRef.current) {
-                gsap.set(progressBarRef.current, {
-                  scaleX: Math.max(1 / panelCount, self.progress),
-                });
+                const filled = 1 / panelCount + self.progress * (1 - 1 / panelCount);
+                gsap.set(progressBarRef.current, {scaleX: filled});
               }
               applyPanelDepth(self.progress);
             },
@@ -267,7 +266,7 @@ export function HorizontalShowcase({
     };
   }, [applyPanelDepth, panelCount, resetPanelDepth, setActiveIfChanged]);
 
-  // Native touch horizontal scroll progress sync on mobile
+  // Native touch horizontal scroll progress + live subtle panel depth & parallax on mobile
   useEffect(() => {
     if (mode !== 'touch') return;
     const viewport = viewportRef.current;
@@ -284,6 +283,27 @@ export function HorizontalShowcase({
         const filled = 1 / panelCount + progress * (1 - 1 / panelCount);
         progressBarRef.current.style.transform = `scaleX(${filled})`;
       }
+
+      // Subtle touch-swipe depth & media parallax so mobile feels just as polished as desktop
+      const vpRect = viewport.getBoundingClientRect();
+      const vpCenter = vpRect.left + vpRect.width / 2;
+      const normSpan = Math.max(vpRect.width * 0.85, 280);
+      const panelEls = track.querySelectorAll<HTMLElement>('[data-showcase-panel]');
+      panelEls.forEach((panel) => {
+        const inner = panel.querySelector<HTMLElement>('[data-showcase-panel-inner]');
+        const media = panel.querySelector<HTMLElement>('[data-showcase-parallax]');
+        const rect = panel.getBoundingClientRect();
+        const panelCenter = rect.left + rect.width / 2;
+        const offset = (panelCenter - vpCenter) / normSpan;
+        const depth = computePanelDepthState(offset, 4);
+        if (inner) {
+          inner.style.transform = `scale(${depth.scale})`;
+          inner.style.opacity = `${depth.opacity}`;
+        }
+        if (media) {
+          media.style.transform = `translate3d(${depth.mediaParallaxPercent}%, 0, 0) scale(1.1)`;
+        }
+      });
     };
 
     const onScroll = () => {
@@ -294,8 +314,10 @@ export function HorizontalShowcase({
 
     syncTouchScroll();
     viewport.addEventListener('scroll', onScroll, {passive: true});
+    window.addEventListener('resize', onScroll, {passive: true});
     return () => {
       viewport.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
       }

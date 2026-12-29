@@ -65,29 +65,27 @@ export function ServicesSection() {
                 <p className="arcade-eyebrow tabular-nums">02 / Services</p>
               </Reveal>
               <h2 id="services-heading" className="arcade-section-title">
-                <SplitWords text="What I build for" stagger={0.045} />{' '}
+                <SplitWords text="What I build for" />{' '}
                 <SplitChars
                   text="small"
-                  delay={0.14}
-                  stagger={0.03}
+                  delay={0.22}
                   className="text-[var(--accent)]"
                 />{' '}
                 <SplitChars
                   text="businesses"
-                  delay={0.22}
-                  stagger={0.024}
+                  delay={0.38}
                   className="text-[var(--accent)]"
                 />
                 .
               </h2>
-              <Reveal delay={0.16} distance={16}>
+              <Reveal delay={0.28}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[56ch] leading-[1.6]">
                   Practical digital solutions tailored to help your business look credible, serve customers faster, and grow online.
                 </p>
               </Reveal>
             </div>
 
-            <Reveal direction="right" delay={0.12} className="w-full sm:w-auto shrink-0">
+            <Reveal direction="right" delay={0.2} className="w-full sm:w-auto shrink-0">
               <MagneticWrap strength={7} className="w-full sm:w-auto">
                 <Button3D
                   href={WHATSAPP_URL}

@@ -12,36 +12,37 @@ export const ARCADE_OBSERVER_OPTIONS: IntersectionObserverInit = {
 
 /** Signature easing curves */
 export const MOTION_EASE = {
-  /** Fast, poised deceleration for editorial typography & reveals */
-  editorial: [0.16, 1, 0.3, 1] as const,
-  /** Crisp asymmetric snap for shutters & UI state transitions */
-  shutter: [0.76, 0, 0.24, 1] as const,
+  /** Calm, weighted editorial deceleration that glides smoothly to rest */
+  editorial: [0.22, 1, 0.36, 1] as const,
+  /** Poised asymmetric snap for shutters & UI state transitions */
+  shutter: [0.65, 0, 0.35, 1] as const,
   /** Smooth weighted settle for micro-interactions */
-  tactile: [0.22, 1, 0.36, 1] as const,
+  tactile: [0.25, 1, 0.5, 1] as const,
 } as const;
 
 /** Shared Framer Motion spring configs */
 export const MOTION_SPRING = {
-  magnetic: {stiffness: 320, damping: 24, mass: 0.65},
-  tilt: {stiffness: 260, damping: 26, mass: 0.7},
-  progress: {stiffness: 180, damping: 32, restDelta: 0.001},
-  navPill: {stiffness: 420, damping: 34, mass: 0.8},
+  magnetic: {stiffness: 260, damping: 24, mass: 0.72},
+  tilt: {stiffness: 210, damping: 26, mass: 0.8},
+  progress: {stiffness: 120, damping: 28, restDelta: 0.001},
+  navPill: {stiffness: 320, damping: 32, mass: 0.85},
+  stack: {stiffness: 140, damping: 28, mass: 0.75},
 } as const;
 
 /** Standard durations in seconds for motion/react */
 export const MOTION_DURATION = {
-  char: 0.56,
-  word: 0.62,
-  reveal: 0.66,
-  imageWipe: 0.86,
-  lineDraw: 0.75,
-  navPulse: 0.42,
+  char: 0.76,
+  word: 0.84,
+  reveal: 0.88,
+  imageWipe: 1.08,
+  lineDraw: 1.02,
+  navPulse: 0.58,
 } as const;
 
 export const VIEWPORT_CONFIG = {
   once: true,
   amount: 'some' as const,
-  margin: '0px 0px 0px 0px',
+  margin: '0px 0px -36px 0px',
 } as const;
 
 export interface MagneticOffset {

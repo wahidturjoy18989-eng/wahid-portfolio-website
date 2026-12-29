@@ -43,16 +43,15 @@ export function ProcessSection() {
                 <p className="arcade-eyebrow tabular-nums">05 / How I Work</p>
               </Reveal>
               <h2 id="process-heading" className="arcade-section-title">
-                <SplitWords text="A clear path from" stagger={0.045} />{' '}
+                <SplitWords text="A clear path from" />{' '}
                 <SplitChars
                   text="idea"
-                  delay={0.16}
-                  stagger={0.036}
+                  delay={0.24}
                   className="text-[var(--accent)]"
                 />{' '}
-                <SplitWords text="to launch." delay={0.24} stagger={0.045} />
+                <SplitWords text="to launch." delay={0.38} />
               </h2>
-              <Reveal delay={0.16} distance={16}>
+              <Reveal delay={0.28}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[46ch] leading-[1.6]">
                   Five straightforward steps so you always know what comes next, from our first WhatsApp message to going live.
                 </p>
@@ -92,24 +91,19 @@ export function ProcessSection() {
                     {/* Square Numbered Step Node anchored directly on the lime scroll rail */}
                     <Reveal
                       direction="scale"
-                      delay={index * 0.05}
+                      delay={index * 0.08}
                       distance={10}
                       className="absolute left-0 top-0 z-10"
                     >
                       <span
                         aria-hidden="true"
-                        className="w-11 h-11 border-2 border-[var(--border-strong)] bg-[var(--surface)] flex items-center justify-center font-mono text-sm font-bold text-[var(--accent)] tabular-nums shadow-[4px_4px_0_var(--accent)] transition-all duration-150 group-hover:bg-[var(--accent)] group-hover:text-[var(--ink-on-accent)] group-hover:border-[var(--accent)]"
+                        className="w-11 h-11 border-2 border-[var(--border-strong)] bg-[var(--surface)] flex items-center justify-center font-mono text-sm font-bold text-[var(--accent)] tabular-nums shadow-[4px_4px_0_var(--accent)] transition-all duration-200 group-hover:bg-[var(--accent)] group-hover:text-[var(--ink-on-accent)] group-hover:border-[var(--accent)]"
                       >
                         {step.number}
                       </span>
                     </Reveal>
 
-                    <AlternatingReveal
-                      index={index}
-                      distance={22}
-                      scaleFrom={0.97}
-                      stepSec={0.07}
-                    >
+                    <AlternatingReveal index={index}>
                       <article className="arcade-card bg-[var(--surface)] p-5 sm:p-6">
                         <div className="flex items-center justify-between gap-4">
                           <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--text)]">

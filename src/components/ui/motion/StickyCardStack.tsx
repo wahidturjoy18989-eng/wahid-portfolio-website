@@ -1,23 +1,23 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useRef,
-  useState,
   type ReactNode,
 } from 'react';
 import {
   motion,
-  useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from 'motion/react';
+import {useMotionProfile} from '../../../hooks/useMotionProfile';
 import {
   computeStackDepthTarget,
   computeStickyTopPx,
   getStackRecedeRange,
 } from '../../../utils/cardStack';
+import {MOTION_SPRING} from '../../../utils/motionTokens';
 
 export interface StickyStackOffsets {
   baseTopPx: number;
@@ -30,6 +30,7 @@ interface StickyCardStackContextValue {
   total: number;
   offsets: StickyStackOffsets;
   tone: 'dark' | 'light';
+  isMobile: boolean;
 }
 
 const StickyCardStackContext = createContext<StickyCardStackContextValue | null>(null);
@@ -40,9 +41,9 @@ export interface StickyCardStackProps {
   total: number;
   /** Visual surface polarity for the subtle buried-card dim veil. */
   tone?: 'dark' | 'light';
-  /** Desktop sticky offset tuning (>= 640px). */
+  /** Desktop sticky offset tuning (>= 768px). */
   desktopOffsets?: StickyStackOffsets;
-  /** Mobile sticky offset tuning (< 640px). */
+  /** Mobile sticky offset tuning (< 768px). */
   mobileOffsets?: StickyStackOffsets;
   className?: string;
 }
@@ -59,24 +60,10 @@ const DEFAULT_MOBILE_OFFSETS: StickyStackOffsets = {
   maxStackOffsetPx: 70,
 };
 
-function useIsCompactViewport(): boolean {
-  const [isCompact, setIsCompact] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
-    const sync = () => setIsCompact(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-
-  return isCompact;
-}
-
 /**
  * Progressive Sticky Scroll Card Stack container.
- * Uses native CSS `position: sticky` paired with Framer Motion `useScroll` / `useTransform`
- * for zero scroll-jacking, 60fps composited depth scaling, and clean release after the final card.
+ * Uses native CSS `position: sticky` paired with spring-damped Framer Motion `useScroll` / `useTransform`
+ * for zero scroll-jacking, silky weighted depth scaling, and clean release after the final card.
  *
  * IMPORTANT: No ancestor of this component may use `overflow: hidden` (use `overflow-x: clip` instead).
  */
@@ -88,8 +75,7 @@ export function StickyCardStack({
   mobileOffsets = DEFAULT_MOBILE_OFFSETS,
   className = '',
 }: StickyCardStackProps) {
-  const prefersReduced = useReducedMotion();
-  const isCompact = useIsCompactViewport();
+  const profile = useMotionProfile();
   const stackRef = useRef<HTMLDivElement | null>(null);
 
   const {scrollYProgress} = useScroll({
@@ -97,7 +83,10 @@ export function StickyCardStack({
     offset: ['start start', 'end end'],
   });
 
-  if (prefersReduced) {
+  // Gentle spring damping eliminates abrupt wheel-tick stepping while preserving responsiveness
+  const smoothProgress = useSpring(scrollYProgress, MOTION_SPRING.stack);
+
+  if (profile.tier === 'reduced') {
     return (
       <div
         data-sticky-stack={tone}
@@ -109,15 +98,17 @@ export function StickyCardStack({
     );
   }
 
-  const offsets = isCompact ? mobileOffsets : desktopOffsets;
+  const isMobile = profile.tier === 'mobile';
+  const offsets = isMobile ? mobileOffsets : desktopOffsets;
 
   return (
     <StickyCardStackContext.Provider
       value={{
-        scrollYProgress,
+        scrollYProgress: smoothProgress,
         total,
         offsets,
         tone,
+        isMobile,
       }}
     >
       <div
@@ -151,9 +142,9 @@ export function StickyStackCard({
   className = '',
 }: StickyStackCardProps) {
   const context = useContext(StickyCardStackContext);
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
 
-  if (prefersReduced || !context) {
+  if (profile.tier === 'reduced' || !context) {
     return (
       <div data-stack-card={index} className={className}>
         {children}
@@ -188,21 +179,18 @@ function StickyStackCardAnimated({
   className,
   context,
 }: StickyStackCardAnimatedProps) {
-  const {scrollYProgress, total, offsets, tone} = context;
+  const {scrollYProgress, total, offsets, tone, isMobile} = context;
   const isLast = index >= total - 1;
 
   const stickyTopPx = computeStickyTopPx(index, offsets);
-  const depthTarget = computeStackDepthTarget(
-    index,
-    total,
-    tone === 'light' ? 0.03 : 0.02,
-    0.9,
-  );
+  const scaleStep = tone === 'light' ? 0.03 : isMobile ? 0.016 : 0.024;
+  const minScale = isMobile ? 0.92 : 0.88;
+  const depthTarget = computeStackDepthTarget(index, total, scaleStep, minScale);
   const range = getStackRecedeRange(index, total);
   const targetVeilOpacity =
     tone === 'light'
       ? depthTarget.overlayOpacity * 0.5
-      : depthTarget.overlayOpacity * 0.85;
+      : depthTarget.overlayOpacity * (isMobile ? 0.65 : 0.9);
 
   const scale = useTransform(scrollYProgress, range, [1, depthTarget.scale]);
   const veilOpacity = useTransform(scrollYProgress, range, [0, targetVeilOpacity]);

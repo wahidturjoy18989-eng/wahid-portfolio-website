@@ -31,7 +31,7 @@ export function Footer({onNavigate}: FooterProps) {
         whileInView={{scaleX: 1, opacity: 1}}
         viewport={VIEWPORT_CONFIG}
         transition={{
-          duration: MOTION_DURATION.lineDraw + 0.15,
+          duration: MOTION_DURATION.lineDraw + 0.12,
           ease: MOTION_EASE.editorial,
         }}
         className="pointer-events-none absolute inset-x-0 -top-[2px] h-[2px] bg-[var(--accent)] origin-center"
@@ -40,7 +40,7 @@ export function Footer({onNavigate}: FooterProps) {
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 py-12 md:py-14 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           {/* Identity & Brand */}
-          <AlternatingReveal index={0} distance={20} className="space-y-1.5">
+          <AlternatingReveal index={0} className="space-y-1.5">
             <MagneticWrap strength={5}>
               <a
                 href="#top"
@@ -76,7 +76,7 @@ export function Footer({onNavigate}: FooterProps) {
           </Reveal>
 
           {/* Retro Arcade Social Icon Keys */}
-          <AlternatingReveal index={1} distance={20} className="shrink-0">
+          <AlternatingReveal index={2} className="shrink-0">
             <SocialIconDock label="Footer social links" />
           </AlternatingReveal>
         </div>
@@ -89,19 +89,19 @@ export function Footer({onNavigate}: FooterProps) {
           viewport={VIEWPORT_CONFIG}
           transition={{
             duration: MOTION_DURATION.lineDraw,
-            delay: 0.14,
+            delay: 0.2,
             ease: MOTION_EASE.editorial,
           }}
           className="block h-px w-full bg-[var(--border)] origin-left"
         />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs tracking-wide text-[var(--text-muted)]">
-          <AlternatingReveal index={0} distance={14} stepSec={0.05}>
+          <AlternatingReveal index={0} stepSec={0.08}>
             <p className="tabular-nums">
               &copy; {currentYear} {PROFILE.name} &middot; {PROFILE.brand}. All rights reserved.
             </p>
           </AlternatingReveal>
-          <AlternatingReveal index={1} distance={14} stepSec={0.05}>
+          <AlternatingReveal index={1} stepSec={0.08}>
             <p className="text-[var(--accent)]">
               {PROFILE.role} &middot; {PROFILE.location}
             </p>

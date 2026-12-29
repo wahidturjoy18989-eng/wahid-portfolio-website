@@ -1,7 +1,7 @@
 import {useRef, type ReactNode} from 'react';
-import {motion, useReducedMotion, useScroll, useTransform} from 'motion/react';
+import {motion, useScroll, useTransform} from 'motion/react';
+import {useMotionProfile} from '../../../hooks/useMotionProfile';
 import {
-  MOTION_DURATION,
   MOTION_EASE,
   VIEWPORT_CONFIG,
 } from '../../../utils/motionTokens';
@@ -26,14 +26,17 @@ export interface ImageApertureProps {
 export function ImageAperture({
   children,
   className = '',
-  parallaxRange = 24,
+  parallaxRange,
   immediate = false,
   ready = true,
   delay = 0.08,
   revealFrom = 'bottom',
 }: ImageApertureProps) {
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
   const frameRef = useRef<HTMLDivElement | null>(null);
+
+  const resolvedParallax =
+    typeof parallaxRange === 'number' ? parallaxRange : profile.parallaxRange;
 
   const {scrollYProgress} = useScroll({
     target: frameRef,
@@ -43,16 +46,16 @@ export function ImageAperture({
   const y = useTransform(
     scrollYProgress,
     [0, 1],
-    [-parallaxRange / 2, parallaxRange / 2],
+    [-resolvedParallax / 2, resolvedParallax / 2],
   );
 
   const hiddenClip =
     revealFrom === 'left'
       ? 'inset(0% 100% 0% 0%)'
-      : 'inset(16% 0% 0% 0%)';
+      : 'inset(14% 0% 0% 0%)';
   const visibleClip = 'inset(0% 0% 0% 0%)';
 
-  if (prefersReduced) {
+  if (profile.tier === 'reduced') {
     return <div className={`relative overflow-hidden ${className}`.trim()}>{children}</div>;
   }
 
@@ -60,18 +63,18 @@ export function ImageAperture({
     <motion.div
       ref={frameRef}
       className={`relative overflow-hidden ${className}`.trim()}
-      initial={{clipPath: hiddenClip, opacity: 0.45}}
+      initial={{clipPath: hiddenClip, opacity: 0.35}}
       animate={
         immediate
           ? ready
             ? {clipPath: visibleClip, opacity: 1}
-            : {clipPath: hiddenClip, opacity: 0.45}
+            : {clipPath: hiddenClip, opacity: 0.35}
           : undefined
       }
       whileInView={immediate ? undefined : {clipPath: visibleClip, opacity: 1}}
       viewport={immediate ? undefined : VIEWPORT_CONFIG}
       transition={{
-        duration: MOTION_DURATION.imageWipe,
+        duration: profile.imageWipeDuration,
         delay,
         ease: MOTION_EASE.editorial,
       }}
@@ -79,18 +82,18 @@ export function ImageAperture({
       <motion.div
         style={{y}}
         className="w-full h-full will-change-transform scale-[1.06]"
-        initial={{scale: 1.12}}
+        initial={{scale: 1.11}}
         animate={
           immediate
             ? ready
               ? {scale: 1.06}
-              : {scale: 1.12}
+              : {scale: 1.11}
             : undefined
         }
         whileInView={immediate ? undefined : {scale: 1.06}}
         viewport={immediate ? undefined : VIEWPORT_CONFIG}
         transition={{
-          duration: MOTION_DURATION.imageWipe + 0.16,
+          duration: profile.imageWipeDuration + 0.2,
           delay,
           ease: MOTION_EASE.editorial,
         }}

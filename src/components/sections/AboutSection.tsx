@@ -22,17 +22,15 @@ export function AboutSection() {
                 </p>
               </Reveal>
               <h2 id="about-heading" className="arcade-section-title">
-                <SplitWords text="Independent web craft built for" stagger={0.045} />{' '}
+                <SplitWords text="Independent web craft built for" />{' '}
                 <SplitChars
                   text="small"
-                  delay={0.18}
-                  stagger={0.028}
+                  delay={0.28}
                   className="text-[var(--accent)]"
                 />{' '}
                 <SplitChars
                   text="businesses"
-                  delay={0.26}
-                  stagger={0.022}
+                  delay={0.42}
                   className="text-[var(--accent)]"
                 />
                 .
@@ -44,10 +42,7 @@ export function AboutSection() {
                 <AlternatingReveal
                   key={fact.label}
                   index={index}
-                  distance={24}
-                  scaleFrom={0.96}
-                  stepSec={0.075}
-                  className="bg-[var(--surface)] p-5 flex flex-col-reverse justify-between gap-2 transition-colors duration-150 hover:bg-[#19191E]"
+                  className="bg-[var(--surface)] p-5 flex flex-col-reverse justify-between gap-2 transition-colors duration-200 hover:bg-[#19191E]"
                 >
                   <dt className="font-mono text-xs uppercase tracking-wider font-semibold text-[var(--accent)]">
                     {fact.label}
@@ -62,13 +57,13 @@ export function AboutSection() {
 
           {/* Right Column: Alternating Editorial Copy & Highlighted Quote Panel */}
           <div className="lg:col-span-7 space-y-6 lg:pt-6">
-            <AlternatingReveal index={1} distance={24} stepSec={0.08}>
+            <AlternatingReveal index={1}>
               <p className="text-lg sm:text-2xl font-semibold tracking-tight leading-snug text-[var(--text)] max-w-[54ch]">
                 {ABOUT_CONTENT.lead}
               </p>
             </AlternatingReveal>
 
-            <AlternatingReveal index={2} distance={28} scaleFrom={0.97} stepSec={0.08}>
+            <AlternatingReveal index={2}>
               <blockquote className="arcade-card p-6 sm:p-8 bg-[var(--surface)]">
                 <p className="font-display text-xl sm:text-[1.65rem] font-bold leading-[1.25] tracking-tight text-[var(--text)]">
                   &ldquo;{ABOUT_CONTENT.requiredSentence}&rdquo;
@@ -76,7 +71,7 @@ export function AboutSection() {
               </blockquote>
             </AlternatingReveal>
 
-            <AlternatingReveal index={3} distance={24} stepSec={0.08}>
+            <AlternatingReveal index={3}>
               <p className="text-base sm:text-lg text-[var(--text-muted)] leading-[1.6] max-w-[60ch]">
                 {ABOUT_CONTENT.closing}
               </p>

@@ -1,8 +1,7 @@
 import type {ReactNode} from 'react';
-import {motion, useReducedMotion} from 'motion/react';
+import {motion} from 'motion/react';
+import {useMotionProfile} from '../../hooks/useMotionProfile';
 import {
-  ARCADE_REVEAL_STAGGER_MS,
-  MOTION_DURATION,
   MOTION_EASE,
   VIEWPORT_CONFIG,
 } from '../../utils/motionTokens';
@@ -19,6 +18,8 @@ interface RevealProps {
   direction?: RevealDirection;
   distance?: number;
   duration?: number;
+  /** Opt out of subtle entrance blur (e.g. for dense UI chrome or crisp text labels). */
+  disableBlur?: boolean;
 }
 
 function getInitialOffset(direction: RevealDirection, distance: number) {
@@ -43,23 +44,34 @@ export function Reveal({
   immediate = false,
   ready = true,
   direction = 'up',
-  distance = 22,
-  duration = MOTION_DURATION.reveal,
+  distance,
+  duration,
 }: RevealProps) {
-  const prefersReduced = useReducedMotion();
+  const profile = useMotionProfile();
 
-  if (prefersReduced) {
+  if (profile.tier === 'reduced') {
     return <div className={className}>{children}</div>;
   }
+
+  // Scale caller-supplied distance subtly on mobile so narrow layouts feel composed, not jumpy
+  const resolvedDistance =
+    typeof distance === 'number'
+      ? profile.tier === 'mobile'
+        ? Math.min(distance, Math.round(distance * 0.72))
+        : distance
+      : profile.revealDistance;
+
+  const resolvedDuration =
+    typeof duration === 'number' ? duration : profile.revealDuration;
 
   const delaySec =
     typeof delay === 'number'
       ? delay
       : typeof staggerIndex === 'number'
-        ? (staggerIndex * ARCADE_REVEAL_STAGGER_MS) / 1000
+        ? Number((staggerIndex * profile.altStep).toFixed(3))
         : 0;
 
-  const hidden = getInitialOffset(direction, distance);
+  const hidden = getInitialOffset(direction, resolvedDistance);
   const shown = {opacity: 1, x: 0, y: 0, scale: 1};
 
   return (
@@ -69,7 +81,7 @@ export function Reveal({
       whileInView={immediate ? undefined : shown}
       viewport={immediate ? undefined : VIEWPORT_CONFIG}
       transition={{
-        duration,
+        duration: resolvedDuration,
         delay: delaySec,
         ease: MOTION_EASE.editorial,
       }}
