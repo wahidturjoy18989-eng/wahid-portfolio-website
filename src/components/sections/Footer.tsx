@@ -31,7 +31,7 @@ export function Footer({onNavigate}: FooterProps) {
         whileInView={{scaleX: 1, opacity: 1}}
         viewport={VIEWPORT_CONFIG}
         transition={{
-          duration: MOTION_DURATION.lineDraw + 0.12,
+          duration: MOTION_DURATION.lineDraw + 0.18,
           ease: MOTION_EASE.editorial,
         }}
         className="pointer-events-none absolute inset-x-0 -top-[2px] h-[2px] bg-[var(--accent)] origin-center"
@@ -46,7 +46,7 @@ export function Footer({onNavigate}: FooterProps) {
                 href="#top"
                 aria-label="Wahid, back to top"
                 onClick={onNavigate}
-                className="group inline-flex items-center min-h-[44px] font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
+                className="group inline-flex items-center min-h-[44px] font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
               >
                 <BrandLogo />
               </a>
@@ -89,19 +89,19 @@ export function Footer({onNavigate}: FooterProps) {
           viewport={VIEWPORT_CONFIG}
           transition={{
             duration: MOTION_DURATION.lineDraw,
-            delay: 0.2,
+            delay: 0.28,
             ease: MOTION_EASE.editorial,
           }}
           className="block h-px w-full bg-[var(--border)] origin-left"
         />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs tracking-wide text-[var(--text-muted)]">
-          <AlternatingReveal index={0} stepSec={0.08}>
+          <AlternatingReveal index={0} stepSec={0.12}>
             <p className="tabular-nums">
               &copy; {currentYear} {PROFILE.name} &middot; {PROFILE.brand}. All rights reserved.
             </p>
           </AlternatingReveal>
-          <AlternatingReveal index={1} stepSec={0.08}>
+          <AlternatingReveal index={1} stepSec={0.12}>
             <p className="text-[var(--accent)]">
               {PROFILE.role} &middot; {PROFILE.location}
             </p>

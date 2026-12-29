@@ -39,17 +39,17 @@ export function ProjectsSection() {
         <SplitWords text="Selected" />{' '}
         <SplitChars
           text="live"
-          delay={0.14}
+          delay={0.24}
           className="text-[var(--accent)]"
         />{' '}
         <SplitChars
           text="work"
-          delay={0.28}
+          delay={0.42}
           className="text-[var(--accent)]"
         />
         .
       </h2>
-      <Reveal delay={0.24}>
+      <Reveal delay={0.48}>
         <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-[54ch] leading-[1.55]">
           Websites I built myself and launched live, captured directly from their published pages.
         </p>
@@ -100,10 +100,10 @@ export function ProjectsSection() {
                   </span>
                 </div>
 
-                {/* Balanced Horizontal Split Layout */}
-                <div className="grid grid-cols-1 md:grid-cols-12 flex-1">
+                {/* Balanced Horizontal Split Layout (stacked cleanly on mobile & portrait tablet) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 flex-1">
                   {/* Dark Screenshot Frame with Corner Brackets & Horizontal Parallax */}
-                  <div className="relative md:col-span-7 bg-[var(--bg)] p-2.5 sm:p-3.5 border-b-2 md:border-b-0 md:border-r-2 border-[var(--border)] flex items-center">
+                  <div className="relative lg:col-span-7 bg-[var(--bg)] p-2.5 sm:p-3.5 border-b-2 lg:border-b-0 lg:border-r-2 border-[var(--border)] flex items-center">
                     <span aria-hidden="true" className="arcade-corner-tl" />
                     <span aria-hidden="true" className="arcade-corner-tr" />
 
@@ -116,15 +116,16 @@ export function ProjectsSection() {
                           <img
                             src={project.screenshotUrl}
                             srcSet={project.screenshotSrcSet}
-                            sizes="(max-width: 767px) 86vw, 560px"
+                            sizes="(max-width: 767px) 86vw, (max-width: 1023px) 72vw, 560px"
                             alt={project.screenshotAlt}
                             width={project.width}
                             height={project.height}
                             loading="lazy"
                             decoding="async"
+                            draggable={false}
                             referrerPolicy="no-referrer"
                             onError={() => handleImageError(project.id)}
-                            className="w-full h-full object-cover object-top transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
+                            className="w-full h-full object-cover object-top select-none transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] motion-safe:group-hover:scale-[1.03]"
                           />
                         </div>
                       ) : (
@@ -142,7 +143,7 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Card Copy & Action Column */}
-                  <div className="md:col-span-5 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-[var(--surface)]">
+                  <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-[var(--surface)]">
                     <div className="space-y-3">
                       <h3 className="font-display text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[var(--text)] leading-[1.1]">
                         {project.title}
@@ -154,7 +155,7 @@ export function ProjectsSection() {
                     </div>
 
                     <div className="pt-4 border-t border-[var(--border)] flex flex-col gap-3.5 items-start">
-                      <span className="arcade-mono-caption text-xs break-all sm:break-normal">
+                      <span className="arcade-mono-caption text-[11px] sm:text-xs whitespace-nowrap overflow-hidden text-ellipsis max-w-full">
                         {project.displayDomain}
                       </span>
 

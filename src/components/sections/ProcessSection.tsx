@@ -46,19 +46,19 @@ export function ProcessSection() {
                 <SplitWords text="A clear path from" />{' '}
                 <SplitChars
                   text="idea"
-                  delay={0.24}
+                  delay={0.4}
                   className="text-[var(--accent)]"
                 />{' '}
-                <SplitWords text="to launch." delay={0.38} />
+                <SplitWords text="to launch." delay={0.62} />
               </h2>
-              <Reveal delay={0.28}>
+              <Reveal delay={0.5}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[46ch] leading-[1.6]">
                   Five straightforward steps so you always know what comes next, from our first WhatsApp message to going live.
                 </p>
               </Reveal>
             </div>
 
-            <Reveal staggerIndex={1}>
+            <Reveal delay={0.62}>
               <MagneticWrap strength={7} className="w-full sm:w-auto">
                 <Button3D
                   href={WHATSAPP_URL}
@@ -91,13 +91,13 @@ export function ProcessSection() {
                     {/* Square Numbered Step Node anchored directly on the lime scroll rail */}
                     <Reveal
                       direction="scale"
-                      delay={index * 0.08}
+                      delay={index * 0.11}
                       distance={10}
                       className="absolute left-0 top-0 z-10"
                     >
                       <span
                         aria-hidden="true"
-                        className="w-11 h-11 border-2 border-[var(--border-strong)] bg-[var(--surface)] flex items-center justify-center font-mono text-sm font-bold text-[var(--accent)] tabular-nums shadow-[4px_4px_0_var(--accent)] transition-all duration-200 group-hover:bg-[var(--accent)] group-hover:text-[var(--ink-on-accent)] group-hover:border-[var(--accent)]"
+                        className="w-11 h-11 border-2 border-[var(--border-strong)] bg-[var(--surface)] flex items-center justify-center font-mono text-sm font-bold text-[var(--accent)] tabular-nums shadow-[4px_4px_0_var(--accent)] transition-all duration-350 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:bg-[var(--accent)] group-hover:text-[var(--ink-on-accent)] group-hover:border-[var(--accent)]"
                       >
                         {step.number}
                       </span>
@@ -112,7 +112,7 @@ export function ProcessSection() {
                           </h3>
                           <span
                             aria-hidden="true"
-                            className="w-8 h-8 border-2 border-[var(--border)] bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"
+                            className="w-8 h-8 border-2 border-[var(--border)] bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0 transition-transform duration-350 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-110 group-hover:-rotate-6"
                           >
                             <Icon className="w-4 h-4" />
                           </span>

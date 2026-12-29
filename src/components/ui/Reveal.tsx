@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {motion} from 'motion/react';
 import {useMotionProfile} from '../../hooks/useMotionProfile';
 import {
@@ -102,10 +102,32 @@ export function SectionDivider({
   className = '',
 }: SectionDividerProps) {
   const repeated = `${text}  ///  ${text}  ///`;
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      {rootMargin: '80px 0px'},
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      ref={ref}
       aria-hidden="true"
+      data-inview={inView ? 'true' : 'false'}
       className={`arcade-marquee-band ${className}`.trim()}
     >
       <div className="arcade-marquee-track">

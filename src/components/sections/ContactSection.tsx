@@ -45,17 +45,17 @@ export function ContactSection() {
                     <SplitWords text="Let’s talk about your" />{' '}
                     <SplitChars
                       text="next"
-                      delay={0.22}
+                      delay={0.42}
                       className="text-[var(--accent)]"
                     />{' '}
                     <SplitChars
                       text="website"
-                      delay={0.36}
+                      delay={0.62}
                       className="text-[var(--accent)]"
                     />
                     .
                   </h2>
-                  <Reveal delay={0.28}>
+                  <Reveal delay={0.52}>
                     <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[48ch] leading-[1.6]">
                       Have a small business project in mind? Reach out directly on WhatsApp or by email to discuss what you need.
                     </p>
@@ -65,7 +65,7 @@ export function ContactSection() {
                 {/* Right Column: Direct Magnetic WhatsApp & Email Actions + Social Keys */}
                 <div className="lg:col-span-6 space-y-7 lg:pt-2">
                   <div className="flex flex-col items-stretch sm:items-start gap-4">
-                    <AlternatingReveal index={0} className="w-full sm:w-auto">
+                    <AlternatingReveal index={0} stepSec={0.13} className="w-full sm:w-auto">
                       <MagneticWrap strength={7} className="w-full sm:w-auto">
                         <Button3D
                           href={WHATSAPP_URL}
@@ -81,7 +81,7 @@ export function ContactSection() {
                       </MagneticWrap>
                     </AlternatingReveal>
 
-                    <AlternatingReveal index={1} className="w-full sm:w-auto">
+                    <AlternatingReveal index={1} stepSec={0.13} className="w-full sm:w-auto">
                       <MagneticWrap strength={6} className="w-full sm:w-auto">
                         <Button3D
                           href={EMAIL_MAILTO}
@@ -98,6 +98,7 @@ export function ContactSection() {
 
                   <AlternatingReveal
                     index={2}
+                    stepSec={0.13}
                     className="pt-6 border-t border-[var(--border)] space-y-4"
                   >
                     <p className="arcade-mono-caption uppercase text-[var(--accent)]">

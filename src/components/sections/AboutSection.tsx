@@ -25,12 +25,12 @@ export function AboutSection() {
                 <SplitWords text="Independent web craft built for" />{' '}
                 <SplitChars
                   text="small"
-                  delay={0.28}
+                  delay={0.46}
                   className="text-[var(--accent)]"
                 />{' '}
                 <SplitChars
                   text="businesses"
-                  delay={0.42}
+                  delay={0.68}
                   className="text-[var(--accent)]"
                 />
                 .
@@ -42,7 +42,7 @@ export function AboutSection() {
                 <AlternatingReveal
                   key={fact.label}
                   index={index}
-                  className="bg-[var(--surface)] p-5 flex flex-col-reverse justify-between gap-2 transition-colors duration-200 hover:bg-[#19191E]"
+                  className="bg-[var(--surface)] p-5 flex flex-col-reverse justify-between gap-2 transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:bg-[#19191E]"
                 >
                   <dt className="font-mono text-xs uppercase tracking-wider font-semibold text-[var(--accent)]">
                     {fact.label}

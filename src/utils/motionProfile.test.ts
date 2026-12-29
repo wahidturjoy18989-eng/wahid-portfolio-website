@@ -24,17 +24,21 @@ test('isLowEndDevice detects low CPU core counts and saveData preference', () =>
   assert.equal(isLowEndDevice({}), false);
 });
 
-test('getMotionProfile calibrates distinct calm durations and disables heavy blur on low-end', () => {
+test('getMotionProfile calibrates distinct responsive durations and keeps blur GPU-free', () => {
   const lg = getMotionProfile({viewportWidth: 1440, prefersReducedMotion: false, hardwareConcurrency: 8});
   const md = getMotionProfile({viewportWidth: 1024, prefersReducedMotion: false, hardwareConcurrency: 8});
   const sm = getMotionProfile({viewportWidth: 390, prefersReducedMotion: false, hardwareConcurrency: 8});
   const lowSm = getMotionProfile({viewportWidth: 390, prefersReducedMotion: false, hardwareConcurrency: 2});
   const reduced = getMotionProfile({viewportWidth: 1440, prefersReducedMotion: true});
 
-  assert.ok(lg.revealDuration >= 0.88 && lg.revealDuration <= 1.15);
+  assert.ok(lg.revealDuration >= 0.72 && lg.revealDuration <= 0.95);
+  assert.ok(lg.revealDuration > md.revealDuration && md.revealDuration > sm.revealDuration);
   assert.ok(lg.altDistance > md.altDistance && md.altDistance > sm.altDistance);
   assert.ok(lg.parallaxRange > md.parallaxRange && md.parallaxRange > sm.parallaxRange);
-  assert.ok(lg.blurPx > 0 && md.blurPx > 0 && sm.blurPx >= 0);
+  assert.ok(lowSm.parallaxRange < sm.parallaxRange);
+  assert.equal(lg.blurPx, 0);
+  assert.equal(md.blurPx, 0);
+  assert.equal(sm.blurPx, 0);
   assert.equal(lowSm.blurPx, 0);
   assert.equal(sm.enablePointerFX, false);
   assert.equal(lg.enablePointerFX, true);

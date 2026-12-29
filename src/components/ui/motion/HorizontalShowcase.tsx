@@ -1,10 +1,10 @@
 import {
   Children,
   useCallback,
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
+  type KeyboardEvent,
   type ReactNode,
 } from 'react';
 import gsap from 'gsap';
@@ -16,13 +16,17 @@ import {
   computeHorizontalTrackDistance,
   computePanelDepthState,
   computePanelTargetProgress,
+  resolveShowcaseMode,
+  type ShowcaseInteractionMode,
 } from '../../../utils/horizontalScroll';
 import {prefersReducedMotion} from '../../../utils/preloader';
 
 gsap.registerPlugin(ScrollTrigger);
+// Prevent jarring re-pins when mobile browser URL bars expand/collapse during vertical scroll
+ScrollTrigger.config({ignoreMobileResize: true});
 
 export interface HorizontalShowcaseProps {
-  /** Header content (eyebrow, title, subtitle) rendered inside the pinned desktop stage. */
+  /** Header content (eyebrow, title, subtitle) rendered inside the showcase stage. */
   header?: ReactNode;
   /** Accessible label for the horizontal showcase region. */
   ariaLabel?: string;
@@ -33,12 +37,9 @@ export interface HorizontalShowcaseProps {
   className?: string;
 }
 
-type ShowcaseMode = 'pinned' | 'touch' | 'static';
-
-function getInitialShowcaseMode(): ShowcaseMode {
-  if (typeof window === 'undefined') return 'touch';
-  if (prefersReducedMotion()) return 'static';
-  return window.matchMedia('(min-width: 768px)').matches ? 'pinned' : 'touch';
+function getInitialShowcaseMode(): ShowcaseInteractionMode {
+  if (typeof window === 'undefined') return 'pinned';
+  return resolveShowcaseMode(window.innerWidth, prefersReducedMotion());
 }
 
 function getStickyHeaderOffsetPx(): number {
@@ -47,15 +48,17 @@ function getStickyHeaderOffsetPx(): number {
   return Math.round(header.getBoundingClientRect().height);
 }
 
+const GLIDE_PORTION = 0.92;
+const SETTLE_PORTION = 1 - GLIDE_PORTION;
+
 /**
- * GSAP ScrollTrigger Pinned Horizontal Showcase.
+ * Unified GSAP ScrollTrigger Pinned Horizontal Showcase.
  *
- * - Desktop (>= 768px, motion enabled): temporarily pins cleanly beneath the sticky navbar
- *   and smoothly translates panels horizontally on vertical scroll with depth scale,
- *   opacity falloff, and subtle inner media parallax before releasing naturally.
- * - Mobile / touch (< 768px): switches to a native horizontal scroll-snap carousel
- *   with zero scroll-jacking and full touch momentum.
- * - Reduced motion: renders a clean responsive static grid with all content immediately visible.
+ * - Mobile, Tablet & Desktop (motion enabled): pins cleanly beneath the sticky navbar and
+ *   translates panels horizontally from right to left as the user scrolls vertically, then
+ *   holds briefly on the final card and releases naturally into the next section.
+ *   Scrolling upward reverses the sequence smoothly.
+ * - Reduced motion: renders a clean responsive vertical stack with all content immediately visible.
  */
 export function HorizontalShowcase({
   header,
@@ -74,7 +77,7 @@ export function HorizontalShowcase({
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const activeIndexRef = useRef(0);
 
-  const [mode, setMode] = useState<ShowcaseMode>(getInitialShowcaseMode);
+  const [mode, setMode] = useState<ShowcaseInteractionMode>(getInitialShowcaseMode);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const setActiveIfChanged = useCallback((nextIndex: number) => {
@@ -85,8 +88,8 @@ export function HorizontalShowcase({
   }, []);
 
   // Sync panel depth (scale, opacity, inner media horizontal parallax) directly via DOM/GSAP
-  // to stay 60fps with zero React re-renders during scrolling.
-  const applyPanelDepth = useCallback((scrollProgress?: number) => {
+  // to stay smooth and lightweight with zero React re-renders during scroll.
+  const applyPanelDepth = useCallback((scrollProgress?: number, isCompact = false) => {
     const viewport = viewportRef.current;
     const track = trackRef.current;
     if (!viewport || !track) return;
@@ -97,9 +100,11 @@ export function HorizontalShowcase({
       typeof scrollProgress === 'number'
         ? Math.max(0, Math.min(1, scrollProgress))
         : 0;
-    const focalFloat = p * Math.max(0, panelEls.length - 1);
+    const normalizedGlide = Math.min(1, p / GLIDE_PORTION);
+    const focalFloat = normalizedGlide * Math.max(0, panelEls.length - 1);
     const vpCenter = vpRect.left + vpRect.width / 2;
-    const normSpan = Math.max(vpRect.width * 0.78, 360);
+    const normSpan = Math.max(vpRect.width * (isCompact ? 0.9 : 0.78), isCompact ? 280 : 360);
+    const maxParallax = isCompact ? 3.5 : 5;
 
     panelEls.forEach((panel, index) => {
       const inner = panel.querySelector<HTMLElement>('[data-showcase-panel-inner]');
@@ -107,11 +112,9 @@ export function HorizontalShowcase({
       const rect = panel.getBoundingClientRect();
       const panelCenter = rect.left + rect.width / 2;
       const visualOffset = (panelCenter - vpCenter) / normSpan;
-      // Blend panel index distance with viewport position so the active card at start/mid/end
-      // always hits crisp scale 1 & opacity 1 regardless of container gutter width.
       const indexOffset = index - focalFloat;
-      const depth = computePanelDepthState(indexOffset, 5);
-      const mediaDepth = computePanelDepthState(visualOffset, 5);
+      const depth = computePanelDepthState(indexOffset, maxParallax);
+      const mediaDepth = computePanelDepthState(visualOffset, maxParallax);
 
       if (inner) {
         gsap.set(inner, {
@@ -128,15 +131,19 @@ export function HorizontalShowcase({
     });
   }, []);
 
-  // Reset inline GSAP transforms when leaving pinned mode
+  // Clear all inline GSAP transforms cleanly on teardown or reduced-motion transition
   const resetPanelDepth = useCallback(() => {
     const track = trackRef.current;
-    if (!track) return;
-    track
-      .querySelectorAll<HTMLElement>('[data-showcase-panel-inner], [data-showcase-parallax]')
-      .forEach((el) => {
-        gsap.set(el, {clearProps: 'transform,opacity'});
-      });
+    if (track) {
+      gsap.set(track, {clearProps: 'transform,x'});
+      track
+        .querySelectorAll<HTMLElement>('[data-showcase-panel-inner], [data-showcase-parallax]')
+        .forEach((el) => {
+          gsap.set(el, {clearProps: 'transform,opacity'});
+          el.style.transform = '';
+          el.style.opacity = '';
+        });
+    }
     if (progressBarRef.current) {
       gsap.set(progressBarRef.current, {clearProps: 'transform'});
     }
@@ -158,78 +165,77 @@ export function HorizontalShowcase({
 
     mm.add(
       {
-        isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-        isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+        isDesktopWide: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+        isTablet: '(min-width: 640px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+        isMobile: '(max-width: 639px) and (prefers-reduced-motion: no-preference)',
         isReduced: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
-        const {isDesktop, isReduced} = context.conditions as {
-          isDesktop: boolean;
+        const {isDesktopWide, isTablet, isMobile, isReduced} = context.conditions as {
+          isDesktopWide: boolean;
+          isTablet: boolean;
           isMobile: boolean;
           isReduced: boolean;
         };
 
         if (isReduced) {
           setMode('static');
-          resetPanelDepth();
-          return;
-        }
-
-        if (!isDesktop) {
-          setMode('touch');
           scrollTriggerRef.current = null;
           resetPanelDepth();
           return;
         }
 
+        const isCompact = isMobile || isTablet;
         setMode('pinned');
 
-        const getTravelDistance = () => {
-          return computeHorizontalTrackDistance(
-            track.scrollWidth,
-            viewport.clientWidth,
-          );
+        const getTravelDistance = () =>
+          computeHorizontalTrackDistance(track.scrollWidth, viewport.clientWidth);
+
+        // Responsive scroll pacing & scrub response — calm, fluid, controlled across all screens:
+        // - Desktop (1.32x pace, 0.95 scrub) glides smoothly without snapping or rushing.
+        // - Tablet (1.44x, 0.78 scrub) & Mobile (1.54x, 0.62 scrub) preserve crisp touch control.
+        const paceMultiplier = isDesktopWide ? 1.32 : isTablet ? 1.44 : 1.54;
+        const minDistance = isDesktopWide ? 620 : 580;
+        const scrubValue = isDesktopWide ? 0.95 : isTablet ? 0.78 : 0.62;
+
+        const syncState = (progress: number) => {
+          const glideProgress = Math.min(1, progress / GLIDE_PORTION);
+          setActiveIfChanged(computeHorizontalActiveIndex(glideProgress, panelCount));
+          if (progressBarRef.current) {
+            const filled = 1 / panelCount + glideProgress * (1 - 1 / panelCount);
+            gsap.set(progressBarRef.current, {scaleX: filled});
+          }
+          applyPanelDepth(progress, isCompact);
         };
 
-        const tween = gsap.to(track, {
-          x: () => -getTravelDistance(),
-          ease: 'none',
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: stage,
             start: () => `top ${getStickyHeaderOffsetPx()}px`,
-            end: () => `+=${computeHorizontalPinScrollDistance(getTravelDistance(), 1.28, 620)}`,
+            end: () =>
+              `+=${computeHorizontalPinScrollDistance(getTravelDistance(), paceMultiplier, minDistance)}`,
             pin: true,
             pinSpacing: true,
-            scrub: 0.95,
+            scrub: scrubValue,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onRefresh: (self) => {
-              const idx = computeHorizontalActiveIndex(self.progress, panelCount);
-              setActiveIfChanged(idx);
-              if (progressBarRef.current) {
-                const filled = 1 / panelCount + self.progress * (1 - 1 / panelCount);
-                gsap.set(progressBarRef.current, {scaleX: filled});
-              }
-              applyPanelDepth(self.progress);
-            },
-            onUpdate: (self) => {
-              const idx = computeHorizontalActiveIndex(self.progress, panelCount);
-              setActiveIfChanged(idx);
-              if (progressBarRef.current) {
-                const filled = (1 / panelCount) + self.progress * (1 - 1 / panelCount);
-                gsap.set(progressBarRef.current, {scaleX: filled});
-              }
-              applyPanelDepth(self.progress);
-            },
+            onRefresh: (self) => syncState(self.progress),
+            onUpdate: (self) => syncState(self.progress),
           },
         });
 
-        scrollTriggerRef.current = tween.scrollTrigger ?? null;
-        applyPanelDepth(tween.scrollTrigger?.progress ?? 0);
+        tl.to(track, {
+          x: () => -getTravelDistance(),
+          ease: 'none',
+          duration: GLIDE_PORTION,
+        }).to({}, {duration: SETTLE_PORTION});
+
+        scrollTriggerRef.current = tl.scrollTrigger ?? null;
+        syncState(tl.scrollTrigger?.progress ?? 0);
 
         const refreshRaf = window.requestAnimationFrame(() => {
           ScrollTrigger.refresh();
-          applyPanelDepth(tween.scrollTrigger?.progress ?? 0);
+          syncState(tl.scrollTrigger?.progress ?? 0);
         });
 
         let rafId = 0;
@@ -248,14 +254,29 @@ export function HorizontalShowcase({
         resizeObserver.observe(track);
         resizeObserver.observe(viewport);
 
+        let orientationTimer: number | undefined;
+        const onOrientationChange = () => {
+          if (orientationTimer !== undefined) {
+            window.clearTimeout(orientationTimer);
+          }
+          orientationTimer = window.setTimeout(() => {
+            ScrollTrigger.refresh();
+          }, 180);
+        };
+        window.addEventListener('orientationchange', onOrientationChange, {passive: true});
+
         return () => {
           window.cancelAnimationFrame(refreshRaf);
           if (rafId !== 0) {
             window.cancelAnimationFrame(rafId);
           }
+          if (orientationTimer !== undefined) {
+            window.clearTimeout(orientationTimer);
+          }
+          window.removeEventListener('orientationchange', onOrientationChange);
           resizeObserver.disconnect();
           scrollTriggerRef.current = null;
-          tween.kill();
+          tl.kill();
           resetPanelDepth();
         };
       },
@@ -266,91 +287,37 @@ export function HorizontalShowcase({
     };
   }, [applyPanelDepth, panelCount, resetPanelDepth, setActiveIfChanged]);
 
-  // Native touch horizontal scroll progress + live subtle panel depth & parallax on mobile
-  useEffect(() => {
-    if (mode !== 'touch') return;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!viewport || !track) return;
-
-    let rafId = 0;
-    const syncTouchScroll = () => {
-      rafId = 0;
-      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-      const progress = Math.max(0, Math.min(1, viewport.scrollLeft / maxScroll));
-      setActiveIfChanged(computeHorizontalActiveIndex(progress, panelCount));
-      if (progressBarRef.current) {
-        const filled = 1 / panelCount + progress * (1 - 1 / panelCount);
-        progressBarRef.current.style.transform = `scaleX(${filled})`;
-      }
-
-      // Subtle touch-swipe depth & media parallax so mobile feels just as polished as desktop
-      const vpRect = viewport.getBoundingClientRect();
-      const vpCenter = vpRect.left + vpRect.width / 2;
-      const normSpan = Math.max(vpRect.width * 0.85, 280);
-      const panelEls = track.querySelectorAll<HTMLElement>('[data-showcase-panel]');
-      panelEls.forEach((panel) => {
-        const inner = panel.querySelector<HTMLElement>('[data-showcase-panel-inner]');
-        const media = panel.querySelector<HTMLElement>('[data-showcase-parallax]');
-        const rect = panel.getBoundingClientRect();
-        const panelCenter = rect.left + rect.width / 2;
-        const offset = (panelCenter - vpCenter) / normSpan;
-        const depth = computePanelDepthState(offset, 4);
-        if (inner) {
-          inner.style.transform = `scale(${depth.scale})`;
-          inner.style.opacity = `${depth.opacity}`;
-        }
-        if (media) {
-          media.style.transform = `translate3d(${depth.mediaParallaxPercent}%, 0, 0) scale(1.1)`;
-        }
-      });
-    };
-
-    const onScroll = () => {
-      if (rafId === 0) {
-        rafId = window.requestAnimationFrame(syncTouchScroll);
-      }
-    };
-
-    syncTouchScroll();
-    viewport.addEventListener('scroll', onScroll, {passive: true});
-    window.addEventListener('resize', onScroll, {passive: true});
-    return () => {
-      viewport.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId !== 0) {
-        window.cancelAnimationFrame(rafId);
-      }
-    };
-  }, [mode, panelCount, setActiveIfChanged]);
-
-  // Smoothly jump to a specific panel index on either pinned desktop or touch mobile
+  // Smoothly jump to a specific panel index by scrolling vertically to its scrubbed pin position
   const scrollToPanel = useCallback(
     (targetIndex: number) => {
       const clamped = Math.max(0, Math.min(panelCount - 1, targetIndex));
       const st = scrollTriggerRef.current;
 
       if (mode === 'pinned' && st) {
-        const progress = computePanelTargetProgress(clamped, panelCount);
-        const y = Math.round(st.start + progress * (st.end - st.start));
+        const glideProgress = computePanelTargetProgress(clamped, panelCount);
+        const triggerProgress = glideProgress * GLIDE_PORTION;
+        const y = Math.round(st.start + triggerProgress * (st.end - st.start));
         window.scrollTo({top: y, behavior: 'smooth'});
-        return;
-      }
-
-      const viewport = viewportRef.current;
-      const track = trackRef.current;
-      if (mode === 'touch' && viewport && track) {
-        const panelEls = track.querySelectorAll<HTMLElement>('[data-showcase-panel]');
-        const target = panelEls[clamped];
-        if (target) {
-          viewport.scrollTo({
-            left: Math.max(0, target.offsetLeft - 16),
-            behavior: 'smooth',
-          });
-        }
       }
     },
     [mode, panelCount],
+  );
+
+  // Keyboard arrow support when focus is inside the showcase region
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      if (mode === 'static') return;
+      const tag = (event.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollToPanel(activeIndex + 1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollToPanel(activeIndex - 1);
+      }
+    },
+    [activeIndex, mode, scrollToPanel],
   );
 
   const counterLabel = `${String(activeIndex + 1).padStart(2, '0')} / ${String(panelCount).padStart(2, '0')}`;
@@ -365,14 +332,15 @@ export function HorizontalShowcase({
       aria-label={ariaLabel}
       data-horizontal-showcase={mode}
       data-active-index={activeIndex}
+      onKeyDown={handleKeyDown}
       className={`relative w-full ${
         mode === 'pinned'
-          ? 'min-h-[calc(100svh-5rem)] flex flex-col justify-center py-8 md:py-10'
+          ? 'min-h-[calc(100svh-4.25rem)] md:min-h-[calc(100svh-5rem)] flex flex-col justify-center py-3 sm:py-7 lg:py-10'
           : 'py-12 md:py-16'
       } ${className}`.trim()}
     >
       {/* Header + Minimal Controls Row */}
-      <div className="mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 md:mb-8">
+      <div className="mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-2.5 md:gap-6 mb-3 sm:mb-6 lg:mb-8">
         <div className="min-w-0 flex-1">{header}</div>
 
         {mode !== 'static' && panelCount > 1 ? (
@@ -391,7 +359,7 @@ export function HorizontalShowcase({
                 onClick={() => scrollToPanel(activeIndex - 1)}
                 disabled={isFirst}
                 aria-label="Previous showcase slide"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[3px_3px_0_var(--border)] inline-flex items-center justify-center transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[var(--border-strong)] disabled:hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-3 cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[3px_3px_0_var(--border)] inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[var(--border-strong)] disabled:hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-3 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -400,7 +368,7 @@ export function HorizontalShowcase({
                 onClick={() => scrollToPanel(activeIndex + 1)}
                 disabled={isLast}
                 aria-label="Next showcase slide"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[3px_3px_0_var(--border)] inline-flex items-center justify-center transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[var(--border-strong)] disabled:hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-3 cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[3px_3px_0_var(--border)] inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[var(--border-strong)] disabled:hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-3 cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -416,9 +384,7 @@ export function HorizontalShowcase({
         className={
           mode === 'pinned'
             ? 'relative w-full overflow-hidden'
-            : mode === 'touch'
-              ? 'relative w-full overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 horizontal-touch-viewport'
-              : 'mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8'
+            : 'mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8'
         }
       >
         <div
@@ -426,10 +392,8 @@ export function HorizontalShowcase({
           data-showcase-track
           className={
             mode === 'pinned'
-              ? 'flex flex-nowrap items-stretch gap-8 will-change-transform w-max horizontal-pinned-track'
-              : mode === 'touch'
-                ? 'flex flex-nowrap items-stretch gap-4 px-4 w-max'
-                : 'grid grid-cols-1 gap-8'
+              ? 'flex flex-nowrap items-stretch gap-4 sm:gap-5 lg:gap-8 will-change-transform w-max horizontal-pinned-track'
+              : 'grid grid-cols-1 gap-8'
           }
         >
           {panels.map((panel, index) => (
@@ -438,10 +402,8 @@ export function HorizontalShowcase({
               data-showcase-panel={index}
               className={
                 mode === 'pinned'
-                  ? 'shrink-0 w-[min(920px,74vw)] flex'
-                  : mode === 'touch'
-                    ? 'shrink-0 w-[86vw] max-w-[440px] snap-center flex'
-                    : 'w-full'
+                  ? 'shrink-0 w-[86vw] max-w-[420px] sm:w-[72vw] sm:max-w-[520px] lg:w-[min(920px,74vw)] lg:max-w-none flex'
+                  : 'w-full'
               }
             >
               <div
@@ -457,7 +419,7 @@ export function HorizontalShowcase({
 
       {/* Bottom Progress Rail & Slide Jump Indicators */}
       {mode !== 'static' && panelCount > 1 ? (
-        <div className="mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 mt-6 md:mt-7 flex items-center gap-5">
+        <div className="mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 mt-3 sm:mt-6 lg:mt-7 flex items-center gap-5">
           <div
             aria-hidden="true"
             className="relative flex-1 h-[3px] bg-[var(--border)] overflow-hidden"
@@ -485,7 +447,7 @@ export function HorizontalShowcase({
                   aria-selected={isActive}
                   aria-label={`View ${label}`}
                   onClick={() => scrollToPanel(index)}
-                  className={`h-2.5 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-3 ${
+                  className={`h-2.5 transition-all duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-3 ${
                     isActive
                       ? 'w-7 bg-[var(--accent)]'
                       : 'w-2.5 bg-[var(--border-strong)]/35 hover:bg-[var(--border-strong)]/70'

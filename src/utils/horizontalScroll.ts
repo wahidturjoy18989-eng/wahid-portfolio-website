@@ -80,6 +80,21 @@ export function computePanelTargetProgress(
   return Number((safeIndex / (safeCount - 1)).toFixed(4));
 }
 
+export type ShowcaseInteractionMode = 'pinned' | 'touch' | 'static';
+
+/**
+ * Selects the showcase interaction mode for the current environment.
+ * - Reduced motion -> static accessible stack.
+ * - All standard viewports (mobile, tablet, desktop) -> vertical scroll-driven pinned horizontal showcase.
+ */
+export function resolveShowcaseMode(
+  _viewportWidth: number,
+  prefersReducedMotion: boolean,
+): ShowcaseInteractionMode {
+  if (prefersReducedMotion) return 'static';
+  return 'pinned';
+}
+
 /**
  * Computes subtle depth scale, opacity, and inner media horizontal parallax
  * from a panel's normalized distance relative to the viewport center [-1..1+].
@@ -90,15 +105,15 @@ export function computePanelTargetProgress(
  */
 export function computePanelDepthState(
   normalizedOffset: number,
-  maxParallaxPercent = 6,
+  maxParallaxPercent = 5,
 ): HorizontalPanelDepth {
   const signedOffset = clamp(normalizedOffset, -1.5, 1.5);
   const absOffset = clamp(Math.abs(signedOffset), 0, 1);
-  // Smooth ease-out falloff so active card snaps softly to full crispness
+  // Smooth ease-out falloff so active card glides softly to full crispness
   const eased = absOffset * absOffset * (3 - 2 * absOffset);
 
-  const scale = Number((1 - eased * 0.045).toFixed(4));
-  const opacity = Number((1 - eased * 0.22).toFixed(4));
+  const scale = Number((1 - eased * 0.04).toFixed(4));
+  const opacity = Number((1 - eased * 0.18).toFixed(4));
   const mediaParallaxPercent = Number(
     (clamp(signedOffset, -1, 1) * maxParallaxPercent).toFixed(2),
   );

@@ -38,6 +38,8 @@ export default defineConfig(() => {
       include: ['react', 'react-dom', 'motion', 'motion/react'],
     },
     server: {
+      // Allow AI Studio preview domains so proxied Preview requests are never blocked with 403.
+      allowedHosts: ['.run.app', 'localhost', '127.0.0.1'],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

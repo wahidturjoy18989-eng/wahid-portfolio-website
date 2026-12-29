@@ -147,7 +147,7 @@ export default function App() {
           data-scrolled={isScrolled ? 'true' : 'false'}
           initial={shouldPreload ? {y: -16, opacity: 0} : false}
           animate={heroReady ? {y: 0, opacity: 1} : {y: -16, opacity: 0}}
-          transition={{duration: 0.78, ease: MOTION_EASE.editorial}}
+          transition={{duration: 0.92, ease: MOTION_EASE.editorial}}
           className="arcade-header sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-xs border-b-2 border-[var(--border-strong)]"
         >
           <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4 sm:gap-8">
@@ -159,7 +159,7 @@ export default function App() {
                   setMenuOpen(false);
                   triggerSectionPulse();
                 }}
-                className="group inline-flex items-center min-h-[44px] font-display text-xl sm:text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] whitespace-nowrap shrink-0 hover:text-[var(--accent)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
+                className="group inline-flex items-center min-h-[44px] font-display text-xl sm:text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] whitespace-nowrap shrink-0 hover:text-[var(--accent)] transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
               >
                 <BrandLogo />
               </a>
@@ -217,7 +217,7 @@ export default function App() {
                 aria-controls="mobile-nav-drawer"
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[4px_4px_0_var(--border)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:translate-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[4px_4px_0_var(--border)] transition-all duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:border-[var(--accent)] hover:text-[var(--accent)] active:translate-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4 cursor-pointer"
               >
                 <span
                   aria-hidden="true"

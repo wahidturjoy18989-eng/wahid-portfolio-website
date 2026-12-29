@@ -3,46 +3,46 @@
  * Brand identity: #0A0A0C dark, #E6FF00 lime accent, sharp editorial cadence.
  */
 
-export const ARCADE_REVEAL_STAGGER_MS = 80;
-export const ARCADE_REVEAL_DURATION_MS = 600;
+export const ARCADE_REVEAL_STAGGER_MS = 110;
+export const ARCADE_REVEAL_DURATION_MS = 880;
 export const ARCADE_OBSERVER_OPTIONS: IntersectionObserverInit = {
-  threshold: 0.12,
-  rootMargin: '0px 0px -24px 0px',
+  threshold: 0.14,
+  rootMargin: '0px 0px -48px 0px',
 };
 
 /** Signature easing curves */
 export const MOTION_EASE = {
-  /** Calm, weighted editorial deceleration that glides smoothly to rest */
-  editorial: [0.22, 1, 0.36, 1] as const,
-  /** Poised asymmetric snap for shutters & UI state transitions */
-  shutter: [0.65, 0, 0.35, 1] as const,
+  /** Calm, long-tail editorial deceleration that glides smoothly to rest with zero bounce */
+  editorial: [0.19, 1, 0.22, 1] as const,
+  /** Poised symmetric shutter glide matching the preloader sequence */
+  shutter: [0.76, 0, 0.24, 1] as const,
   /** Smooth weighted settle for micro-interactions */
   tactile: [0.25, 1, 0.5, 1] as const,
 } as const;
 
-/** Shared Framer Motion spring configs */
+/** Shared Framer Motion spring configs — calm, weighted, zero overshoot */
 export const MOTION_SPRING = {
-  magnetic: {stiffness: 260, damping: 24, mass: 0.72},
-  tilt: {stiffness: 210, damping: 26, mass: 0.8},
-  progress: {stiffness: 120, damping: 28, restDelta: 0.001},
-  navPill: {stiffness: 320, damping: 32, mass: 0.85},
-  stack: {stiffness: 140, damping: 28, mass: 0.75},
+  magnetic: {stiffness: 190, damping: 28, mass: 0.85},
+  tilt: {stiffness: 145, damping: 28, mass: 0.9},
+  progress: {stiffness: 95, damping: 30, mass: 0.9, restDelta: 0.0005},
+  navPill: {stiffness: 220, damping: 32, mass: 0.9},
+  stack: {stiffness: 110, damping: 28, mass: 0.9},
 } as const;
 
 /** Standard durations in seconds for motion/react */
 export const MOTION_DURATION = {
   char: 0.76,
-  word: 0.84,
-  reveal: 0.88,
-  imageWipe: 1.08,
-  lineDraw: 1.02,
-  navPulse: 0.58,
+  word: 0.86,
+  reveal: 0.94,
+  imageWipe: 1.12,
+  lineDraw: 1.08,
+  navPulse: 0.72,
 } as const;
 
 export const VIEWPORT_CONFIG = {
   once: true,
   amount: 'some' as const,
-  margin: '0px 0px -36px 0px',
+  margin: '0px 0px -24px 0px',
 } as const;
 
 export interface MagneticOffset {
@@ -179,8 +179,8 @@ export function getAlternatingDirection(
  */
 export function getAlternatingRevealDelay(
   index: number,
-  stepSec = 0.075,
-  maxDelaySec = 0.36,
+  stepSec = 0.11,
+  maxDelaySec = 0.52,
 ): number {
   const safeIndex = Math.max(0, Math.floor(index));
   const safeStep = Math.max(0, stepSec);

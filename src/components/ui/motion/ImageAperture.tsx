@@ -93,7 +93,7 @@ export function ImageAperture({
         whileInView={immediate ? undefined : {scale: 1.06}}
         viewport={immediate ? undefined : VIEWPORT_CONFIG}
         transition={{
-          duration: profile.imageWipeDuration + 0.2,
+          duration: profile.imageWipeDuration + 0.26,
           delay,
           ease: MOTION_EASE.editorial,
         }}

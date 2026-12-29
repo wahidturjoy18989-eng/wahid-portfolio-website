@@ -26,7 +26,7 @@ export function AnimatedCounter({
   target,
   start = 0,
   active = true,
-  durationMs = 900,
+  durationMs = 1100,
   delayMs = 0,
   padLength = 0,
   prefix = '',

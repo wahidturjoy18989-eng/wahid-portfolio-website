@@ -36,7 +36,8 @@ const HERO_STATS = [
     label: 'Projects',
     href: '#projects',
     ariaLabel: `${PROJECTS.length} live projects — jump to Projects section`,
-    delayMs: 360,
+    delayMs: 1480,
+    mobileDelayMs: 1220,
   },
   {
     id: 'services',
@@ -45,7 +46,8 @@ const HERO_STATS = [
     label: 'Services',
     href: '#services',
     ariaLabel: `${SERVICES.length} services offered — jump to Services section`,
-    delayMs: 490,
+    delayMs: 1620,
+    mobileDelayMs: 1330,
   },
   {
     id: 'process',
@@ -54,7 +56,8 @@ const HERO_STATS = [
     label: 'Process',
     href: '#process',
     ariaLabel: `${PROCESS_STEPS.length} process steps — jump to Process section`,
-    delayMs: 620,
+    delayMs: 1760,
+    mobileDelayMs: 1440,
   },
 ] as const;
 
@@ -87,8 +90,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
             <Reveal
               immediate
               ready={heroReady}
-              delay={0.08}
-              duration={isMobile ? 0.72 : 0.84}
+              delay={0.14}
+              duration={isMobile ? 0.8 : 0.92}
               distance={isMobile ? 14 : 20}
               className="space-y-2.5"
             >
@@ -99,8 +102,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                     padLength={2}
                     prefix="PLAYER "
                     active={heroReady}
-                    durationMs={920}
-                    delayMs={120}
+                    durationMs={1080}
+                    delayMs={240}
                   />
                 </span>
                 <span
@@ -112,8 +115,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                     prefix="HP "
                     suffix="/100"
                     active={heroReady}
-                    durationMs={1200}
-                    delayMs={200}
+                    durationMs={1420}
+                    delayMs={320}
                   />
                   <span aria-hidden="true" className="arcade-hp-bar" />
                 </span>
@@ -132,31 +135,31 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                 text="Editorial clarity &"
                 immediate
                 ready={heroReady}
-                delay={0.14}
-                stagger={isMobile ? 0.055 : 0.072}
+                delay={isMobile ? 0.24 : 0.28}
+                stagger={isMobile ? 0.068 : 0.088}
               />{' '}
               <SplitChars
                 text="tactile"
                 immediate
                 ready={heroReady}
-                delay={isMobile ? 0.28 : 0.34}
-                stagger={isMobile ? 0.036 : 0.048}
+                delay={isMobile ? 0.46 : 0.56}
+                stagger={isMobile ? 0.042 : 0.052}
                 className="text-[var(--accent)]"
               />{' '}
               <SplitWords
                 text="web craft for growing businesses."
                 immediate
                 ready={heroReady}
-                delay={isMobile ? 0.4 : 0.48}
-                stagger={isMobile ? 0.05 : 0.065}
+                delay={isMobile ? 0.7 : 0.84}
+                stagger={isMobile ? 0.062 : 0.078}
               />
             </h1>
 
             <Reveal
               immediate
               ready={heroReady}
-              delay={isMobile ? 0.56 : 0.68}
-              duration={isMobile ? 0.78 : 0.9}
+              delay={isMobile ? 0.9 : 1.08}
+              duration={isMobile ? 0.84 : 0.96}
               distance={isMobile ? 16 : 22}
             >
               <p className="text-base sm:text-lg leading-[1.6] text-[var(--text-muted)] max-w-[54ch]">
@@ -167,8 +170,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
             <Reveal
               immediate
               ready={heroReady}
-              delay={isMobile ? 0.68 : 0.82}
-              duration={isMobile ? 0.76 : 0.88}
+              delay={isMobile ? 1.06 : 1.28}
+              duration={isMobile ? 0.82 : 0.92}
               distance={isMobile ? 16 : 20}
               className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-2"
             >
@@ -217,8 +220,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                         ready={heroReady}
                         direction={statDir}
                         distance={isMobile ? 12 : 20}
-                        duration={isMobile ? 0.74 : 0.86}
-                        delay={(isMobile ? 0.78 : 0.94) + statIndex * (isMobile ? 0.08 : 0.12)}
+                        duration={isMobile ? 0.82 : 0.92}
+                        delay={(isMobile ? 1.18 : 1.44) + statIndex * (isMobile ? 0.11 : 0.14)}
                       >
                         <a
                           href={stat.href}
@@ -233,8 +236,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                                 target={stat.value}
                                 padLength={stat.padLength}
                                 active={heroReady}
-                                durationMs={1100}
-                                delayMs={stat.delayMs}
+                                durationMs={1150}
+                                delayMs={isMobile ? stat.mobileDelayMs : stat.delayMs}
                               />
                             </span>
                             <ArrowUpRight
@@ -261,8 +264,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
               ready={heroReady}
               direction={isMobile ? 'up' : 'right'}
               distance={isMobile ? 20 : 32}
-              delay={isMobile ? 0.45 : 0.36}
-              duration={isMobile ? 0.88 : 1.04}
+              delay={isMobile ? 0.5 : 0.38}
+              duration={isMobile ? 0.98 : 1.16}
               className="w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[404px]"
             >
               <TiltCard maxDeg={3.5} showSheen surface="dark">
@@ -281,8 +284,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                           : {opacity: 0, scale: 0.9}
                       }
                       transition={{
-                        duration: 1.1,
-                        delay: 0.52,
+                        duration: 1.24,
+                        delay: isMobile ? 0.66 : 0.62,
                         ease: MOTION_EASE.editorial,
                       }}
                       className="pointer-events-none absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 w-[81%] aspect-square z-0"
@@ -300,8 +303,8 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                           : {opacity: 0, scale: 0.84}
                       }
                       transition={{
-                        duration: 0.96,
-                        delay: 0.46,
+                        duration: 1.08,
+                        delay: isMobile ? 0.74 : 0.72,
                         ease: MOTION_EASE.editorial,
                       }}
                       className="pointer-events-none absolute left-[47%] top-[55%] -translate-x-1/2 -translate-y-1/2 w-[67%] aspect-square rounded-full bg-[var(--accent)] z-0"
@@ -311,7 +314,7 @@ export function HeroSection({heroReady = true, onNavigate}: HeroSectionProps) {
                     <ImageAperture
                       immediate
                       ready={heroReady}
-                      delay={0.42}
+                      delay={isMobile ? 0.8 : 0.78}
                       parallaxRange={isMobile ? 12 : 24}
                       className="relative z-10 w-full h-full"
                     >

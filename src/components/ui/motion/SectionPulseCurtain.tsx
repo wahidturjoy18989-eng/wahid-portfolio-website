@@ -30,8 +30,8 @@ export function SectionPulseCurtain({pulseKey}: SectionPulseCurtainProps) {
           animate={{scaleX: [0, 1, 1], opacity: [1, 1, 0]}}
           exit={{opacity: 0}}
           transition={{
-            duration: MOTION_DURATION.navPulse + 0.16,
-            times: [0, 0.55, 1],
+            duration: MOTION_DURATION.navPulse + 0.18,
+            times: [0, 0.58, 1],
             ease: MOTION_EASE.shutter,
           }}
         />

@@ -68,24 +68,24 @@ export function ServicesSection() {
                 <SplitWords text="What I build for" />{' '}
                 <SplitChars
                   text="small"
-                  delay={0.22}
+                  delay={0.38}
                   className="text-[var(--accent)]"
                 />{' '}
                 <SplitChars
                   text="businesses"
-                  delay={0.38}
+                  delay={0.58}
                   className="text-[var(--accent)]"
                 />
                 .
               </h2>
-              <Reveal delay={0.28}>
+              <Reveal delay={0.52}>
                 <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[56ch] leading-[1.6]">
                   Practical digital solutions tailored to help your business look credible, serve customers faster, and grow online.
                 </p>
               </Reveal>
             </div>
 
-            <Reveal direction="right" delay={0.2} className="w-full sm:w-auto shrink-0">
+            <Reveal direction="right" delay={0.44} className="w-full sm:w-auto shrink-0">
               <MagneticWrap strength={7} className="w-full sm:w-auto">
                 <Button3D
                   href={WHATSAPP_URL}
@@ -144,7 +144,7 @@ export function ServicesSection() {
                     <div className="p-6 sm:p-8 lg:p-9 md:min-h-[212px] flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
                       <div className="space-y-4 max-w-xl">
                         <div className="flex items-center gap-4">
-                          <span className="w-11 h-11 shrink-0 border-2 border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--accent)] transition-all duration-200 group-hover:border-[var(--accent)] group-hover:-rotate-6 group-hover:scale-105">
+                          <span className="w-11 h-11 shrink-0 border-2 border-[var(--border)] bg-[var(--bg)] flex items-center justify-center text-[var(--accent)] transition-all duration-350 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:border-[var(--accent)] group-hover:-rotate-6 group-hover:scale-105">
                             <Icon className="w-5 h-5" aria-hidden="true" />
                           </span>
                           <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)] leading-[1.1]">

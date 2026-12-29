@@ -12,7 +12,7 @@ import {
  * - overlayColor: Split-shutter overlay background color
  */
 export const PRELOADER_CONFIG = {
-  totalDurationMs: 2250,
+  totalDurationMs: 2600,
   accentColor: '#E6FF00',
   overlayColor: '#0A0A0C',
 } as const;

@@ -30,17 +30,17 @@ export function SkillsSection() {
             <SplitWords text="Core stack and" />{' '}
             <SplitChars
               text="everyday"
-              delay={0.18}
+              delay={0.34}
               className="text-[var(--accent)]"
             />{' '}
             <SplitChars
               text="tools"
-              delay={0.38}
+              delay={0.62}
               className="text-[var(--accent)]"
             />
             .
           </h2>
-          <Reveal delay={0.26}>
+          <Reveal delay={0.48}>
             <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-[56ch] leading-[1.6]">
               The technologies, deployment workflow, and automation capabilities I use to build client websites.
             </p>
@@ -91,12 +91,12 @@ export function SkillsSection() {
                       <li key={item}>
                         <AlternatingReveal index={itemIndex}>
                           <div className="group arcade-card min-h-[54px] px-5 py-3.5 flex items-center justify-between gap-3">
-                            <span className="text-base font-semibold text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent)]">
+                            <span className="text-base font-semibold text-[var(--text)] transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:text-[var(--accent)]">
                               {item}
                             </span>
                             <span
                               aria-hidden="true"
-                              className="w-2 h-2 shrink-0 bg-[var(--accent)] transition-transform duration-150 group-hover:scale-150"
+                              className="w-2 h-2 shrink-0 bg-[var(--accent)] transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-150"
                             />
                           </div>
                         </AlternatingReveal>
@@ -115,7 +115,7 @@ export function SkillsSection() {
             viewport={VIEWPORT_CONFIG}
             transition={{
               duration: MOTION_DURATION.lineDraw,
-              delay: 0.12,
+              delay: 0.24,
               ease: MOTION_EASE.editorial,
             }}
             className="block h-[2px] w-full bg-[var(--border-strong)] origin-left"
