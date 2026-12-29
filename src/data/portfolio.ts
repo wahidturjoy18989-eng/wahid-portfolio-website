@@ -61,7 +61,10 @@ export const PROFILE = {
     'Freelance web developer in Bangladesh and founder of WebCraft Africa, building fast, dependable websites for small businesses.',
   heroWebpSrcSet:
     '/assets/images/wahid-portrait-hero-480.webp 480w, /assets/images/wahid-portrait-hero.webp 800w',
-  avatarWebpSrc: '/assets/images/wahid-portrait-avatar.webp',
+  avatarWebpSrc: '/assets/images/wahid-brand-logo-192.webp',
+  brandLogoWebpSrcSet:
+    '/assets/images/wahid-brand-logo-192.webp 192w, /assets/images/wahid-brand-logo.webp 512w',
+  brandLogoPngSrc: '/assets/images/wahid-brand-logo.png',
   portraitCandidates: [
     '/assets/images/wahid-portrait-hero.webp',
     '/assets/aistudio/wahid-portrait-cutout_5de7cc24.png',
