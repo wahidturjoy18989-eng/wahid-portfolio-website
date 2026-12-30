@@ -240,19 +240,22 @@ export function HorizontalShowcase({
 
         let rafId = 0;
         let lastWidth = track.scrollWidth;
-        const resizeObserver = new ResizeObserver(() => {
-          if (rafId !== 0) return;
-          rafId = window.requestAnimationFrame(() => {
-            rafId = 0;
-            const nextWidth = track.scrollWidth;
-            if (Math.abs(nextWidth - lastWidth) > 2) {
-              lastWidth = nextWidth;
-              ScrollTrigger.refresh();
-            }
-          });
-        });
-        resizeObserver.observe(track);
-        resizeObserver.observe(viewport);
+        const resizeObserver =
+          typeof ResizeObserver !== 'undefined'
+            ? new ResizeObserver(() => {
+                if (rafId !== 0) return;
+                rafId = window.requestAnimationFrame(() => {
+                  rafId = 0;
+                  const nextWidth = track.scrollWidth;
+                  if (Math.abs(nextWidth - lastWidth) > 2) {
+                    lastWidth = nextWidth;
+                    ScrollTrigger.refresh();
+                  }
+                });
+              })
+            : null;
+        resizeObserver?.observe(track);
+        resizeObserver?.observe(viewport);
 
         let orientationTimer: number | undefined;
         const onOrientationChange = () => {
@@ -274,7 +277,7 @@ export function HorizontalShowcase({
             window.clearTimeout(orientationTimer);
           }
           window.removeEventListener('orientationchange', onOrientationChange);
-          resizeObserver.disconnect();
+          resizeObserver?.disconnect();
           scrollTriggerRef.current = null;
           tl.kill();
           resetPanelDepth();

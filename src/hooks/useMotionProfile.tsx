@@ -13,14 +13,22 @@ function readEnvSnapshot(prefersReduced: boolean) {
   if (typeof window === 'undefined') {
     return {viewportWidth: 1280, prefersReducedMotion: prefersReduced};
   }
-  const nav = navigator as Navigator & {
-    connection?: {saveData?: boolean};
-  };
+  let hardwareConcurrency: number | undefined;
+  let saveData = false;
+  try {
+    const nav = navigator as Navigator & {
+      connection?: {saveData?: boolean};
+    };
+    hardwareConcurrency = nav.hardwareConcurrency;
+    saveData = Boolean(nav.connection?.saveData);
+  } catch {
+    // Restricted browser/iframe contexts may disallow navigator connection hints
+  }
   return {
     viewportWidth: window.innerWidth,
     prefersReducedMotion: prefersReduced,
-    hardwareConcurrency: nav.hardwareConcurrency,
-    saveData: Boolean(nav.connection?.saveData),
+    hardwareConcurrency,
+    saveData,
   };
 }
 

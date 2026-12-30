@@ -7,13 +7,19 @@ export interface BrandLogoProps {
   className?: string;
 }
 
+type LogoStage = 'webp' | 'png' | 'monogram';
+
 export function BrandLogo({surface = 'dark', className = ''}: BrandLogoProps) {
-  const [useFallbackPng, setUseFallbackPng] = useState(false);
+  const [stage, setStage] = useState<LogoStage>('webp');
 
   const ringClass =
     surface === 'light'
-      ? 'bg-[var(--ink-on-accent)]'
-      : 'bg-transparent';
+      ? 'bg-[var(--ink-on-accent)] border-2 border-[var(--ink-on-accent)]'
+      : 'bg-[var(--surface)] border-2 border-[var(--accent)]';
+
+  const handleImgError = () => {
+    setStage((prev) => (prev === 'webp' ? 'png' : 'monogram'));
+  };
 
   return (
     <span
@@ -23,26 +29,32 @@ export function BrandLogo({surface = 'dark', className = ''}: BrandLogoProps) {
         aria-hidden="true"
         className={`arcade-brand-avatar relative inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-full overflow-hidden ${ringClass} shrink-0`}
       >
-        <picture className="block w-full h-full">
-          {!useFallbackPng ? (
-            <source
-              type="image/webp"
-              srcSet={PROFILE.brandLogoWebpSrcSet}
-              sizes="(min-width: 768px) 44px, 36px"
+        {stage === 'monogram' ? (
+          <span className="w-full h-full rounded-full bg-[var(--bg)] text-[var(--accent)] font-display font-extrabold text-sm md:text-base flex items-center justify-center select-none">
+            W
+          </span>
+        ) : (
+          <picture className="block w-full h-full">
+            {stage === 'webp' ? (
+              <source
+                type="image/webp"
+                srcSet={PROFILE.brandLogoWebpSrcSet}
+                sizes="(min-width: 768px) 44px, 36px"
+              />
+            ) : null}
+            <img
+              src={stage === 'webp' ? PROFILE.avatarWebpSrc : PROFILE.brandLogoPngSrc}
+              alt=""
+              width={192}
+              height={192}
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={handleImgError}
+              className="w-full h-full object-cover select-none pointer-events-none block"
             />
-          ) : null}
-          <img
-            src={useFallbackPng ? PROFILE.brandLogoPngSrc : PROFILE.avatarWebpSrc}
-            alt=""
-            width={192}
-            height={192}
-            loading="eager"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setUseFallbackPng(true)}
-            className="w-full h-full object-contain select-none pointer-events-none block"
-          />
-        </picture>
+          </picture>
+        )}
       </span>
 
       <span>{PROFILE.name}</span>
